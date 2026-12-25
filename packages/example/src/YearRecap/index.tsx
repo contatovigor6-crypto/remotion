@@ -15,8 +15,9 @@ import {
 	defaultYearRecapProps,
 	yearRecapSchema,
 } from './content';
-import {Editor, EDITOR_HEIGHT, EDITOR_WIDTH} from './Editor';
+import {Editor} from './Editor';
 import {fontsLoaded} from './fonts';
+import {SCREEN_HEIGHT, SCREEN_WIDTH} from './Laptop';
 import {Reel} from './Reel';
 import {Room} from './Room';
 import {FPS, REEL_DURATION, REEL_START, VIDEO_DURATION} from './timing';
@@ -110,8 +111,8 @@ export const YearRecapCompositions: React.FC = () => (
 		<Composition
 			id="YearRecap-Editor"
 			component={EditorOnly}
-			width={EDITOR_WIDTH}
-			height={EDITOR_HEIGHT}
+			width={SCREEN_WIDTH}
+			height={SCREEN_HEIGHT}
 			fps={FPS}
 			durationInFrames={VIDEO_DURATION}
 			schema={yearRecapSchema}

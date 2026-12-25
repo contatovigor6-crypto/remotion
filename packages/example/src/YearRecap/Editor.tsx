@@ -3,6 +3,7 @@ import React from 'react';
 import {Easing, interpolate, random} from 'remotion';
 import {useContent} from './content';
 import {MONO, SANS, SERIF} from './fonts';
+import {SCREEN_HEIGHT, SCREEN_WIDTH} from './Laptop';
 import {MonthCursor} from './MonthCursor';
 import {INK, PAPER} from './palette';
 import {clamp} from './parts';
@@ -19,9 +20,6 @@ import {
 	REWIND_START,
 	SCENES,
 } from './timing';
-
-export const EDITOR_WIDTH = 1728;
-export const EDITOR_HEIGHT = 1080;
 
 // Where the page lies on the screen. It is shown at its natural size.
 export const STAGE = {left: 28, top: 92, width: 540, height: 960};
@@ -300,8 +298,8 @@ export const Editor: React.FC<{readonly frame: number}> = ({frame}) => {
 		<div
 			style={{
 				position: 'absolute',
-				width: EDITOR_WIDTH,
-				height: EDITOR_HEIGHT,
+				width: SCREEN_WIDTH,
+				height: SCREEN_HEIGHT,
 				overflow: 'hidden',
 				backgroundColor: '#0E1028',
 				color: PAPER,
@@ -885,7 +883,7 @@ export const Editor: React.FC<{readonly frame: number}> = ({frame}) => {
 								style={{
 									position: 'absolute',
 									left:
-										random(`x${index}`) * EDITOR_WIDTH +
+										random(`x${index}`) * SCREEN_WIDTH +
 										Math.sin(time / 8 + index) * 26,
 									top: -50 + time * (15 + random(`v${index}`) * 14),
 									width: size,

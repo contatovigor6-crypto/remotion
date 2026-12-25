@@ -114,6 +114,38 @@ export const project = (view: View, point: Vector) => {
 	};
 };
 
+// The camera in front of a part of a plane, from where it fills the canvas
+export const getFacingPose = (
+	{origin, x, y}: Plane,
+	part: {
+		readonly left: number;
+		readonly top: number;
+		readonly width: number;
+		readonly height: number;
+	},
+): Pose => {
+	const center = add(
+		origin,
+		add(
+			scaleVector(x, part.left + part.width / 2),
+			scaleVector(y, part.top + part.height / 2),
+		),
+	);
+	const partWidth = part.width * Math.sqrt(dot(x, x));
+
+	return {
+		target: center,
+		position: add(
+			center,
+			scaleVector(
+				normalize(cross(x, y)),
+				(-FOCAL_LENGTH * partWidth) / CANVAS_WIDTH,
+			),
+		),
+		roll: 0,
+	};
+};
+
 // Maps the pixels of a plane to the pixels of the canvas
 export const getHomography = (view: View, plane: Plane): Matrix => {
 	const columns = [
