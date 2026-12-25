@@ -320,6 +320,7 @@ import {
 	RoughNotationStrikeThrough,
 	RoughNotationUnderline,
 } from './RoughNotation';
+import {ScrollStopperCompositions} from './ScrollStopper';
 import {SequencePlaybackRateKeyframes} from './SequencePlaybackRateKeyframes';
 import {SequencePlaybackRateLoops} from './SequencePlaybackRateLoops';
 import {SequencePlaybackRateTestbed} from './SequencePlaybackRateTestbed';
@@ -1030,6 +1031,9 @@ export const Index: React.FC = () => {
 				</Folder>
 				<Folder name="YearRecap">
 					<YearRecapCompositions />
+				</Folder>
+				<Folder name="ScrollStopper">
+					<ScrollStopperCompositions />
 				</Folder>
 				<Composition
 					id="drop-dots"
