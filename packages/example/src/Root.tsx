@@ -15,6 +15,7 @@ import {
 	ActivityStressTest,
 } from './ActivityStressTest';
 import {UseanimatedEmojis} from './AnimatedEmojis';
+import {AntesDepoisCompositions} from './AntesDepois';
 import {BarChart} from './BarChart';
 import BetaText, {betaTextSchema} from './BetaText';
 import {NativeBufferStateForImage} from './BufferState/Image';
@@ -1038,6 +1039,9 @@ export const Index: React.FC = () => {
 				</Folder>
 				<Folder name="Relentless">
 					<RelentlessCompositions />
+				</Folder>
+				<Folder name="AntesDepois">
+					<AntesDepoisCompositions />
 				</Folder>
 				<Composition
 					id="drop-dots"
