@@ -371,6 +371,7 @@ import {SvgPaintSchema} from './VisualModeTests/SvgPaintSchema';
 import {VideoConfigExpressions} from './VisualModeTests/VideoConfigExpressions';
 import {VoiceVisualization} from './voice-visualization';
 import {WhisperWeb} from './WhisperWeb';
+import {YearRecapCompositions} from './YearRecap';
 
 class Vector2 {
 	readonly x: number;
@@ -1026,6 +1027,9 @@ export const Index: React.FC = () => {
 			<Folder name="creatives">
 				<Folder name="Portfolio">
 					<PortfolioCompositions />
+				</Folder>
+				<Folder name="YearRecap">
+					<YearRecapCompositions />
 				</Folder>
 				<Composition
 					id="drop-dots"
