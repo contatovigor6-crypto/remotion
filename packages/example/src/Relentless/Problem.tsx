@@ -7,9 +7,10 @@ import {ease, fall} from './fx';
 import {Drawing, Word} from './letters';
 import {BEAT, CUTS} from './timing';
 
-// The words as they are spoken
+// The words as they are spoken. The first one has an accent, which needs room
+// below the scoreboard.
 const LINES = [
-	{at: 0, top: 446, height: 176, until: 28},
+	{at: 0, top: 482, height: 152, until: 28},
 	{at: 18, top: 656, height: 240, until: 28},
 	{at: 30, top: 446, height: 176, until: 99},
 	{at: 45, top: 690, height: 236, until: 99},

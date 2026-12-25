@@ -21,6 +21,7 @@ const FINGER_DAMAGE = {
 		{at: 120, left: 0.64},
 	],
 	pain: [{at: 120, left: 0.64}],
+	machine: [{at: 120, left: 0.64}],
 };
 
 const BODY_DAMAGE: readonly Damage[] = [
@@ -41,7 +42,7 @@ export const Scoreboard: React.FC<{readonly frame: number}> = ({frame}) => {
 	const enter = opening === 'dare' ? 15 : 97;
 	const isQuiet = frame >= CUTS.quiet && frame < CUTS.strike;
 
-	if (frame < enter - 4 || isQuiet || frame >= CUTS.offer) {
+	if (frame < enter - 4 || isQuiet || frame >= CUTS.question) {
 		return null;
 	}
 

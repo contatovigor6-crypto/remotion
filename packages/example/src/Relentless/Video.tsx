@@ -2,10 +2,12 @@ import React from 'react';
 import {useVideoConfig} from 'remotion';
 import {useContent} from './content';
 import {Dare} from './Dare';
-import {Button, Escape, Nudge, Offer, Or} from './Ending';
+import {Button, Escape, Nudge, Or} from './Ending';
 import {Flash, shakeAt} from './fx';
+import {Machine} from './Machine';
 import {Pain} from './Pain';
 import {Problem} from './Problem';
+import {Question, Reveal} from './Reveal';
 import {Hunger, Laziness, Roach, Sleep} from './Rivals';
 import {Mercy, Pause, Windings} from './Rules';
 import {Scoreboard} from './Scoreboard';
@@ -14,6 +16,8 @@ import {CUTS, HITS} from './timing';
 
 // The part of the 9:16 picture that the shorter 4:5 version shows
 const FEED_TOP = 285;
+
+const OPENINGS = {dare: Dare, pain: Pain, machine: Machine};
 
 const SCENES: readonly {
 	readonly from: number;
@@ -31,7 +35,8 @@ const SCENES: readonly {
 	{from: CUTS.laziness, Scene: Laziness},
 	{from: CUTS.roach, Scene: Roach},
 	{from: CUTS.escape, Scene: Escape},
-	{from: CUTS.offer, Scene: Offer},
+	{from: CUTS.question, Scene: Question},
+	{from: CUTS.reveal, Scene: Reveal},
 	{from: CUTS.nudge, Scene: Nudge},
 	{from: CUTS.button, Scene: Button},
 	{from: CUTS.or, Scene: Or},
@@ -42,9 +47,8 @@ export const Video: React.FC<{readonly frame: number}> = ({frame}) => {
 	const {height} = useVideoConfig();
 	const hits = HITS[opening];
 	const shake = shakeAt(frame, hits);
-	const Opening = opening === 'dare' ? Dare : Pain;
 	const Scene =
-		SCENES.filter(({from}) => frame >= from).at(-1)?.Scene ?? Opening;
+		SCENES.filter(({from}) => frame >= from).at(-1)?.Scene ?? OPENINGS[opening];
 
 	return (
 		<div

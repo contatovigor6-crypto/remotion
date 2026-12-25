@@ -1,45 +1,17 @@
 import React from 'react';
 import {Easing, random} from 'remotion';
 import {useContent} from './content';
-import {Cutout, Finger, Mask} from './Cutouts';
+import {Cutout, Finger} from './Cutouts';
 import {Ordinary, Page, REST, Start, swipe} from './Dare';
 import {Burst, Cracks, Dots, ease, fall, pulse, Rays, recoil} from './fx';
-import type {Box} from './letters';
 import {Drawing, Word} from './letters';
+import {Claim} from './Machine';
 import {AD_REST} from './Pain';
+import {Stamp, Strip} from './Stamp';
 import {BEAT, CUTS, IMPACTS, VIDEO_DURATION} from './timing';
 
 const LEFT = 75;
 const WIDTH = 930;
-
-// A word that drops onto the page at full speed
-const Stamp: React.FC<{
-	readonly frame: number;
-	readonly at: number;
-	readonly text: string;
-	readonly box: Box;
-	readonly color: string;
-	readonly outline: string | null;
-	readonly from: number;
-}> = ({frame, at, text, box, color, outline, from}) => {
-	const x = box.left + box.width / 2;
-	const y = box.top + box.height / 2;
-	return frame < at - 2 ? null : (
-		<g
-			transform={`translate(${x} ${y}) scale(${1 + from * fall(frame, at, 3)}) translate(${-x} ${-y})`}
-		>
-			<Word
-				text={text}
-				box={box}
-				color={color}
-				outline={outline === null ? null : {color: outline, width: 24}}
-				block={outline === null ? null : {color: outline, x: 12, y: 16}}
-				warp={null}
-				pose={null}
-			/>
-		</g>
-	);
-};
 
 const CAUGHT = IMPACTS.escape;
 const GROUND = 1196;
@@ -141,129 +113,6 @@ export const Escape: React.FC<{readonly frame: number}> = ({frame}) => {
 	);
 };
 
-// What a video is made of, on a tape that keeps running
-const Ticker: React.FC<{readonly frame: number}> = ({frame}) => {
-	const {ingredients, colors} = useContent();
-	const gap = 2.4;
-	const total = ingredients.reduce((sum, {length}) => sum + length + gap, 0);
-	const length = 1240;
-	const unit = length / total;
-
-	return (
-		<svg x={-100} y={1138} width={1280} height={78} viewBox="0 0 1280 78">
-			<rect width={1280} height={78} fill="white" />
-			<g transform={`translate(${-((frame * 6) % length)} 0)`}>
-				{[0, 1, 2].flatMap((round) =>
-					ingredients.map((word, index) => {
-						const before = ingredients
-							.slice(0, index)
-							.reduce((sum, previous) => sum + previous.length + gap, 0);
-						const left = round * length + before * unit;
-						const end = left + (word.length + gap / 2) * unit;
-						return (
-							<React.Fragment key={`${round}-${word}`}>
-								<Word
-									text={word}
-									box={{left, top: 22, width: word.length * unit, height: 35}}
-									color={colors.ink}
-									outline={null}
-									block={null}
-									warp={null}
-									pose={null}
-								/>
-								<path
-									d={`M${end - 18} 57l18 -35h16l-18 35z`}
-									fill={colors.pink}
-								/>
-							</React.Fragment>
-						);
-					}),
-				)}
-			</g>
-		</svg>
-	);
-};
-
-export const Offer: React.FC<{readonly frame: number}> = ({frame}) => {
-	const {offer, colors} = useContent();
-	const f = frame - CUTS.offer;
-	const rise = ease(frame, [646, 654], [0, 1], Easing.out(Easing.back(1.6)));
-	const beat = (f % BEAT) / BEAT;
-	// The second word makes itself comfortable, until the third one arrives
-	const stretch =
-		frame < 648
-			? 330 * ease(frame, [634, 646], [0, 1], Easing.inOut(Easing.quad))
-			: -46 * recoil(frame, 648, 3);
-
-	return (
-		<div
-			style={{position: 'absolute', inset: 0, backgroundColor: colors.yellow}}
-		>
-			<Rays x={540} y={1440} angle={frame * 0.8} color="#ffdf3d" count={24} />
-			<Dots color="#e5ae00" from={1100} />
-			<div
-				style={{
-					position: 'absolute',
-					inset: 0,
-					transformOrigin: '540px 1580px',
-					transform: `translateY(${900 * (1 - rise) + 10 * beat}px) scale(${1 + 0.03 * (1 - beat)})`,
-				}}
-			>
-				<Mask
-					x={540}
-					y={1150}
-					width={740}
-					color={colors.pink}
-					glow={1 - beat}
-				/>
-			</div>
-			<Drawing style={null}>
-				<Stamp
-					frame={frame}
-					at={CUTS.offer}
-					text={offer[0]}
-					box={{left: LEFT, top: 346, width: WIDTH, height: 152}}
-					color={colors.ink}
-					outline={null}
-					from={1.5}
-				/>
-				<Stamp
-					frame={frame}
-					at={CUTS.offer + 6}
-					text={offer[1]}
-					box={{left: LEFT, top: 572, width: WIDTH, height: 206 + stretch}}
-					color={colors.ink}
-					outline={null}
-					from={1.5}
-				/>
-				{frame < 646 ? null : (
-					<g
-						transform={`translate(540 970) rotate(-3) scale(${(1 + 1.4 * fall(frame, 648, 3)) * (1 + 0.025 * (1 - beat))}) translate(-540 -970)`}
-					>
-						<rect x={-90} y={826} width={1260} height={284} fill={colors.ink} />
-						<Word
-							text={offer[2]}
-							box={{left: 82, top: 880, width: 916, height: 196}}
-							color={colors.yellow}
-							outline={null}
-							block={null}
-							warp={null}
-							pose={null}
-						/>
-					</g>
-				)}
-				{frame < 655 ? null : (
-					<g
-						transform={`translate(${-1300 * fall(frame, 660, 5)} 0) rotate(-3 540 1176)`}
-					>
-						<Ticker frame={f} />
-					</g>
-				)}
-			</Drawing>
-		</div>
-	);
-};
-
 export const Nudge: React.FC<{readonly frame: number}> = ({frame}) => {
 	const {nudge, colors} = useContent();
 	const f = frame - CUTS.nudge;
@@ -275,7 +124,7 @@ export const Nudge: React.FC<{readonly frame: number}> = ({frame}) => {
 			<Dots color="#0a1fc4" from={900} />
 			<Finger
 				x={600 + tremble}
-				y={2100 - 760 * reach}
+				y={1540 - 200 * reach}
 				angle={-6 + 5 * Math.sin(f / 5)}
 				scale={1.2}
 				height={1}
@@ -304,7 +153,7 @@ export const Nudge: React.FC<{readonly frame: number}> = ({frame}) => {
 	);
 };
 
-const TAPS = [720, 732, 744, 756, 768, 780];
+const TAPS = [0, 1, 2, 3, 4, 5].map((beat) => CUTS.button + beat * BEAT);
 const TAP_COLORS = [
 	'yellow',
 	'cyan',
@@ -316,7 +165,7 @@ const TAP_COLORS = [
 
 // Points at the real button, which the app shows below the video
 export const Button: React.FC<{readonly frame: number}> = ({frame}) => {
-	const {callToAction, signature, colors} = useContent();
+	const {callToAction, colors} = useContent();
 	const f = frame - CUTS.button;
 	const tap = TAPS.filter((at) => frame >= at).at(-1) ?? TAPS[0];
 	const age = frame - tap;
@@ -332,8 +181,8 @@ export const Button: React.FC<{readonly frame: number}> = ({frame}) => {
 				);
 	const enter = fall(frame, CUTS.button, 1);
 	const slabs = [
-		{at: 721, top: 476, height: 230},
-		{at: 732, top: 790, height: 330},
+		{at: CUTS.button + 1, top: 408, height: 202},
+		{at: CUTS.button + 12, top: 694, height: 296},
 	];
 
 	return (
@@ -387,7 +236,7 @@ export const Button: React.FC<{readonly frame: number}> = ({frame}) => {
 								fill={colors.ink}
 							/>
 							<Word
-								text={callToAction[index]}
+								text={callToAction.words[index]}
 								box={{left: 92, top, width: 896, height}}
 								color={index === 0 ? 'white' : colors.yellow}
 								outline={null}
@@ -398,33 +247,25 @@ export const Button: React.FC<{readonly frame: number}> = ({frame}) => {
 						</g>
 					);
 				})}
-				{signature === null ? null : (
-					<g
-						transform={`translate(0 ${700 * fall(frame, 747, 5)}) rotate(-1.5 540 1206)`}
-					>
-						<rect x={250} y={1172} width={580} height={74} fill="white" />
-						<Word
-							text={signature.toUpperCase()}
-							box={{
-								left: 540 - Math.min(260, signature.length * 15),
-								top: 1190,
-								width: Math.min(520, signature.length * 30),
-								height: 38,
-							}}
-							color={colors.ink}
-							outline={null}
-							block={null}
-							warp={null}
-							pose={null}
-						/>
-					</g>
+				{callToAction.details === null ? null : (
+					<Strip
+						frame={frame}
+						at={CUTS.button + 24}
+						side={1}
+						text={callToAction.details}
+						top={1066}
+						height={126}
+						size={68}
+						angle={-1.5}
+						color={colors.ink}
+					/>
 				)}
 			</Drawing>
 		</div>
 	);
 };
 
-const SWIPES_AT = 800;
+const SWIPES_AT = CUTS.or + 8;
 
 // One last try to skip, and the video starts all over again
 export const Or: React.FC<{readonly frame: number}> = ({frame}) => {
@@ -442,8 +283,12 @@ export const Or: React.FC<{readonly frame: number}> = ({frame}) => {
 		[0, 1],
 		Easing.inOut(Easing.quad),
 	);
-	// The finger ends up where both openings start with it
-	const end = opening === 'pain' ? AD_REST : REST;
+	// The finger ends up where the openings start with it, or out of sight
+	const end = {
+		pain: AD_REST,
+		dare: REST,
+		machine: {x: 860, y: 2300, angle: 14},
+	}[opening];
 
 	return (
 		<>
@@ -462,13 +307,19 @@ export const Or: React.FC<{readonly frame: number}> = ({frame}) => {
 			</Page>
 			{opening === 'pain' ? (
 				<Page background="#e3e4e8" offset={1 - gone}>
-					<Ordinary text={pain.yourAd} />
+					<Ordinary text={pain.yourVideo} />
 				</Page>
-			) : (
+			) : null}
+			{opening === 'dare' ? (
 				<Page background={colors.yellow} offset={1 - gone}>
 					<Start frame={0} />
 				</Page>
-			)}
+			) : null}
+			{opening === 'machine' ? (
+				<Page background={colors.ink} offset={1 - gone}>
+					<Claim frame={0} />
+				</Page>
+			) : null}
 			<Finger
 				x={(680 - 60 * gone) * (1 - leave) + end.x * leave}
 				y={(2100 - 700 * reach - 640 * gone) * (1 - leave) + end.y * leave}

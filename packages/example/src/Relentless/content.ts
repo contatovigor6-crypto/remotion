@@ -3,8 +3,9 @@ import {createContext, useContext} from 'react';
 import {z} from 'zod';
 
 export const relentlessSchema = z.object({
-	// "dare" starts with a dare, "pain" with the ad that got skipped
-	opening: z.enum(['dare', 'pain']),
+	// "dare" starts with a dare, "pain" with the video that got skipped, and
+	// "machine" says who made this one
+	opening: z.enum(['dare', 'pain', 'machine']),
 	dare: z.object({
 		start: z.array(z.string()).length(2),
 		ordinary: z.string(),
@@ -13,11 +14,13 @@ export const relentlessSchema = z.object({
 		useless: z.array(z.string()).length(2),
 	}),
 	pain: z.object({
-		yourAd: z.string(),
+		yourVideo: z.string(),
 		skipped: z.array(z.string()).length(3),
 		again: z.array(z.array(z.string()).length(2)).length(2),
-		dare: z.array(z.string()).length(3),
 	}),
+	machine: z.array(z.string()).length(4),
+	// Comes after both "pain" and "machine"
+	challenge: z.array(z.string()).length(3),
 	problem: z.array(z.string()).length(4),
 	// What ordinary ads say while they get flicked away
 	beggars: z.array(z.string()).length(6),
@@ -45,12 +48,21 @@ export const relentlessSchema = z.object({
 	laziness: z.object({before: z.string(), word: z.string(), ad: z.string()}),
 	roach: z.object({before: z.string(), word: z.string(), ad: z.string()}),
 	escape: z.array(z.string()).length(2),
-	offer: z.array(z.string()).length(3),
+	question: z.array(z.string()).length(3),
 	ingredients: z.array(z.string()),
+	answer: z.array(z.string()).length(2),
+	// The names of products belong into the plain text: their owners ask not to
+	// distort them, and not to make them the biggest thing of the picture
+	offer: z.object({
+		words: z.array(z.string()).length(2),
+		details: z.array(z.string()).length(3),
+		note: z.string().nullable(),
+	}),
 	nudge: z.array(z.string()).length(3),
-	callToAction: z.array(z.string()).length(2),
-	// The @ or the brand to show at the end. Set it to null to leave it out.
-	signature: z.string().nullable(),
+	callToAction: z.object({
+		words: z.array(z.string()).length(2),
+		details: z.string().nullable(),
+	}),
 	or: z.string(),
 	scoreboard: z.object({
 		video: z.string(),
@@ -84,15 +96,16 @@ export const defaultRelentlessProps: RelentlessProps = {
 		useless: ['NÃO', 'ADIANTA.'],
 	},
 	pain: {
-		yourAd: 'seu anúncio',
-		skipped: ['PULARAM', 'O SEU', 'ANÚNCIO.'],
+		yourVideo: 'seu vídeo',
+		skipped: ['PULARAM', 'O SEU', 'VÍDEO.'],
 		again: [
 			['DE', 'NOVO.'],
 			['E DE', 'NOVO.'],
 		],
-		dare: ['AGORA,', 'TENTA', 'PULAR ESTE.'],
 	},
-	problem: ['SEU CLIENTE', 'PULA TUDO', 'QUE PEDE', 'ATENÇÃO.'],
+	machine: ['UMA IA', 'EDITOU', 'ESTE VÍDEO', 'INTEIRO.'],
+	challenge: ['AGORA,', 'TENTA', 'PULAR ESTE.'],
+	problem: ['SEU PÚBLICO', 'PULA TUDO', 'QUE PEDE', 'ATENÇÃO.'],
 	beggars: [
 		'promoção imperdível!',
 		'compre já!!!',
@@ -110,21 +123,29 @@ export const defaultRelentlessProps: RelentlessProps = {
 	windings: 'ENROLAÇÃO.',
 	waffle: 'BLÁ BLÁ BLÁ',
 	exampleLabel: 'exemplo',
-	hunger: {before: 'SUA MARCA CONTRA A', word: 'FOME', ad: 'hamburgueria'},
+	hunger: {before: 'SEU VÍDEO CONTRA A', word: 'FOME', ad: 'hamburgueria'},
 	sleep: {before: 'CONTRA O', word: 'SONO', ad: 'cafeteria'},
 	laziness: {before: 'CONTRA A', word: 'PREGUIÇA', ad: 'academia'},
 	roach: {before: 'CONTRA A', word: 'BARATA', ad: 'dedetizadora'},
 	escape: ['NINGUÉM', 'ESCAPA.'],
-	offer: ['QUER', 'VÍDEOS', 'IMPLACÁVEIS?'],
+	question: ['QUEM', 'EDITOU', 'ESTE VÍDEO?'],
 	ingredients: ['ROTEIRO', 'DESIGN', 'ANIMAÇÃO', 'VOZ', 'TRILHA'],
+	answer: ['FOI UMA', 'IA.'],
+	offer: {
+		words: ['EU TE', 'ENSINO'],
+		details: ['a editar vídeos', 'de forma profissional', 'com o Claude.'],
+		note: 'conteúdo independente, sem vínculo com a Anthropic',
+	},
 	nudge: ['JÁ QUE', 'O DEDO', 'TÁ AÍ…'],
-	callToAction: ['TOCA NO', 'BOTÃO.'],
-	signature: null,
+	callToAction: {
+		words: ['TOCA NO', 'BOTÃO'],
+		details: 'e me chama no WhatsApp.',
+	},
 	or: 'OU…',
 	scoreboard: {
 		video: 'ESTE VÍDEO',
 		finger: 'SEU DEDO',
-		brand: 'SUA MARCA',
+		brand: 'SEU VÍDEO',
 		knockout: 'K.O.',
 	},
 	colors: {

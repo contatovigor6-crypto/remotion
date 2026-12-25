@@ -17,13 +17,14 @@ export const CUTS = {
 	laziness: 516,
 	roach: 552,
 	escape: 588,
-	offer: 624,
-	nudge: 684,
-	button: 720,
-	or: 792,
+	question: 624,
+	reveal: 672,
+	nudge: 780,
+	button: 816,
+	or: 888,
 } as const;
 
-export const VIDEO_DURATION = 816;
+export const VIDEO_DURATION = 912;
 
 // Where things break. Always on a sixteenth note, which takes 3 frames.
 export const IMPACTS = {
@@ -35,6 +36,7 @@ export const IMPACTS = {
 	laziness: 534,
 	roach: 570,
 	escape: 606,
+	mask: 684,
 } as const;
 
 export type Hit = {readonly at: number; readonly force: number};
@@ -62,13 +64,29 @@ const BODY_HITS: readonly Hit[] = [
 	{at: 618, force: 0.4},
 	{at: 624, force: 0.6},
 	{at: 630, force: 0.7},
-	{at: 648, force: 1},
-	{at: 720, force: 1},
-	{at: 732, force: 1},
-	{at: 744, force: 1.1},
+	{at: 642, force: 1},
+	{at: 672, force: 0.5},
+	{at: IMPACTS.mask, force: 1.4},
+	{at: 702, force: 0.9},
+	{at: 708, force: 1},
+	{at: 714, force: 0.4},
+	{at: 717, force: 0.4},
+	{at: 720, force: 0.5},
+	{at: CUTS.button, force: 1},
+	{at: CUTS.button + 12, force: 1},
+	{at: CUTS.button + 24, force: 1.1},
 ];
 
-export const HITS: Record<'dare' | 'pain', readonly Hit[]> = {
+// How the openings B and C end
+const CHALLENGE_HITS: readonly Hit[] = [
+	{at: 96, force: 0.5},
+	{at: 105, force: 0.5},
+	{at: 117, force: 0.7},
+	{at: 120, force: 1.4},
+	{at: 132, force: 0.6},
+];
+
+export const HITS: Record<'dare' | 'pain' | 'machine', readonly Hit[]> = {
 	dare: [
 		{at: 12, force: 1.3},
 		{at: 72, force: 1.4},
@@ -87,11 +105,18 @@ export const HITS: Record<'dare' | 'pain', readonly Hit[]> = {
 		{at: 30, force: 1},
 		{at: 54, force: 0.8},
 		{at: 81, force: 0.8},
-		{at: 96, force: 0.5},
-		{at: 105, force: 0.5},
-		{at: 117, force: 0.7},
-		{at: 120, force: 1.4},
-		{at: 132, force: 0.6},
+		...CHALLENGE_HITS,
+		...BODY_HITS,
+	],
+	machine: [
+		// Not on the very first frame, which has to be easy to read
+		{at: 1, force: 0.9},
+		{at: 12, force: 0.5},
+		{at: 24, force: 0.8},
+		{at: 39, force: 1},
+		{at: 60, force: 0.9},
+		{at: 72, force: 1.1},
+		...CHALLENGE_HITS,
 		...BODY_HITS,
 	],
 };

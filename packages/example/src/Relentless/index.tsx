@@ -45,12 +45,14 @@ const Relentless: React.FC<RelentlessProps> = (props) => {
 	) : null;
 };
 
-// Two openings to compare in a paid test, each as 9:16 and as 4:5
+// Three openings to compare in a paid test, each as 9:16 and as 4:5
 const VERSIONS = [
 	{id: 'Relentless-A', opening: 'dare', height: CANVAS_HEIGHT},
 	{id: 'Relentless-A-Feed', opening: 'dare', height: 1350},
 	{id: 'Relentless-B', opening: 'pain', height: CANVAS_HEIGHT},
 	{id: 'Relentless-B-Feed', opening: 'pain', height: 1350},
+	{id: 'Relentless-C', opening: 'machine', height: CANVAS_HEIGHT},
+	{id: 'Relentless-C-Feed', opening: 'machine', height: 1350},
 ] as const;
 
 export const RelentlessCompositions: React.FC = () => (

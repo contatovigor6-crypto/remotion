@@ -25,7 +25,7 @@ const LINES = [
 // Where the finger lies on the ad
 export const AD_REST = {x: 690, y: 1230, angle: 6};
 
-// The first picture of opening B: an ad like any other, about to be skipped
+// The first picture of opening B: a video like any other, about to be skipped
 const Skipped: React.FC<{readonly frame: number}> = ({frame}) => {
 	const {pain, colors} = useContent();
 	const current = ROUNDS.filter(({comes}) => frame >= comes).at(-1);
@@ -91,7 +91,7 @@ const Skipped: React.FC<{readonly frame: number}> = ({frame}) => {
 							: 1 - swipe(frame, comes, 5) - swipe(frame, goes, 7)
 					}
 				>
-					<Ordinary text={pain.yourAd} />
+					<Ordinary text={pain.yourVideo} />
 				</Page>
 			))}
 			<Finger
@@ -121,26 +121,16 @@ const Skipped: React.FC<{readonly frame: number}> = ({frame}) => {
 
 const SLAM = 120;
 
-// Opening B, frames 0 to 144
-export const Pain: React.FC<{readonly frame: number}> = ({frame}) => {
-	const {pain, colors} = useContent();
-
-	if (frame < 96) {
-		return (
-			<div
-				style={{position: 'absolute', inset: 0, backgroundColor: colors.ink}}
-			>
-				<Skipped frame={frame} />
-			</div>
-		);
-	}
+// How the openings B and C end, frames 96 to 144
+export const Challenge: React.FC<{readonly frame: number}> = ({frame}) => {
+	const {challenge, colors} = useContent();
 
 	if (frame >= SLAM) {
 		return (
 			<div
 				style={{position: 'absolute', inset: 0, backgroundColor: colors.ink}}
 			>
-				<Slam frame={frame} lines={pain.dare.slice(1)} at={[SLAM, SLAM]} />
+				<Slam frame={frame} lines={challenge.slice(1)} at={[SLAM, SLAM]} />
 			</div>
 		);
 	}
@@ -155,7 +145,7 @@ export const Pain: React.FC<{readonly frame: number}> = ({frame}) => {
 			style={{position: 'absolute', inset: 0, backgroundColor: colors.yellow}}
 		>
 			<Drawing style={null}>
-				{pain.dare.map((line, index) => {
+				{challenge.map((line, index) => {
 					const at = [96, 105, 117][index];
 					const size = 1 + 1.4 * fall(frame, at, 3);
 					const top = tops[index];
@@ -195,5 +185,18 @@ export const Pain: React.FC<{readonly frame: number}> = ({frame}) => {
 				/>
 			)}
 		</div>
+	);
+};
+
+// Opening B, frames 0 to 144
+export const Pain: React.FC<{readonly frame: number}> = ({frame}) => {
+	const {colors} = useContent();
+
+	return frame < 96 ? (
+		<div style={{position: 'absolute', inset: 0, backgroundColor: colors.ink}}>
+			<Skipped frame={frame} />
+		</div>
+	) : (
+		<Challenge frame={frame} />
 	);
 };
