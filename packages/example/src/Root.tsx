@@ -311,6 +311,7 @@ import {
 	ProResMediaVideo,
 	calculateProResMediaVideoMetadata,
 } from './ProResMediaVideo';
+import {RelentlessCompositions} from './Relentless';
 import {
 	RoughNotationBox,
 	RoughNotationBracket,
@@ -1034,6 +1035,9 @@ export const Index: React.FC = () => {
 				</Folder>
 				<Folder name="ScrollStopper">
 					<ScrollStopperCompositions />
+				</Folder>
+				<Folder name="Relentless">
+					<RelentlessCompositions />
 				</Folder>
 				<Composition
 					id="drop-dots"
