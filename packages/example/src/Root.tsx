@@ -258,6 +258,7 @@ import {
 	calculateCanvasCapturePreviewMetadata,
 	canvasCapturePreviewDefaultProps,
 } from './CanvasCapturePreview';
+import {DominoCompositions} from './Domino';
 import {EdgeBlur} from './EdgeBlur/EdgeBlur';
 import {CurvesEffect} from './EffectsTestbed/Curves';
 import {CustomEffectsSample} from './EffectsTestbed/CustomEffectsSample';
@@ -1042,6 +1043,9 @@ export const Index: React.FC = () => {
 				</Folder>
 				<Folder name="AntesDepois">
 					<AntesDepoisCompositions />
+				</Folder>
+				<Folder name="Domino">
+					<DominoCompositions />
 				</Folder>
 				<Composition
 					id="drop-dots"
