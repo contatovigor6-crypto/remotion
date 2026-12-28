@@ -3,7 +3,8 @@
 Anima um rosto parado: a fala move a boca e parte da cabeça; quadros-chave escritos por mim
 dirigem olhar, pálpebras, sobrancelhas, sorriso e cabeça. Usa somente pesos ONNX e tabelas numéricas.
 
-uso: python rosto.py cenas.json [nome ...]      PREVIA=6 desenha só 6 quadros
+uso: python rosto.py cenas.json ouvir           primeira etapa (opcional): transforma as falas em movimento e guarda
+     python rosto.py cenas.json [nome ...]      desenha; PREVIA=6 desenha só 6 quadros
 sai: out/rosto/<nome>/frames.npy (N,512,512,3) e meta.npz (matriz de colagem, tamanho, quadros)
 """
 import json
@@ -100,8 +101,7 @@ class Fala:
     """áudio -> movimento (265 números por quadro)"""
 
     def __init__(self):
-        self.lmdm = sessao("lmdm_v0.4_hubert")
-        self.hub = None
+        self.lmdm = self.hub = None
         s = 0.008
         a = np.cos((np.arange(1001) / 1000 + s) / (1 + s) * np.pi / 2) ** 2
         self.ac = np.cumprod(1 - np.clip(1 - a[1:] / a[:-1], 0, 0.999))
@@ -125,6 +125,12 @@ class Fala:
         return f
 
     def mover(self, wav, emo, seed, passos=50):
+        """o movimento fica guardado ao lado do áudio: só a primeira passada precisa das redes de fala"""
+        cache = f"{wav}.{emo}.{seed}.npz"
+        if os.path.exists(cache) and os.path.getmtime(cache) >= os.path.getmtime(wav):
+            r = dict(np.load(cache))
+            return dict(r, n=int(r["n"]))
+        self.lmdm = self.lmdm or sessao("lmdm_v0.4_hubert")
         f = self.ouvir(wav)
         n = len(f)
         r = np.random.RandomState(seed)
@@ -164,7 +170,9 @@ class Fala:
         for nome, m in CAMPOS:
             d[nome] = res[:, s : s + m]
             s += m
-        return dict(n=n, exp=d["exp"].reshape(n, 21, 3), t=d["t"], **{k: graus(d[k]) for k in ("pitch", "yaw", "roll")})
+        r = dict(n=n, exp=d["exp"].reshape(n, 21, 3), t=d["t"], **{k: graus(d[k]) for k in ("pitch", "yaw", "roll")})
+        np.savez(cache, **r)
+        return r
 
 
 class Ator:
@@ -288,6 +296,13 @@ class Ator:
 
 
 if __name__ == "__main__":
+    if sys.argv[2:] == ["ouvir"]:  # só a primeira etapa: fala -> movimento, para todas as cenas
+        fala = Fala()
+        for cena in json.load(open(sys.argv[1])):
+            if cena.get("audio"):
+                t = time.time()
+                print(cena["name"], fala.mover(cena["audio"], cena.get("emo", 4), cena.get("seed", 1))["n"], "quadros ouvidos em", round(time.time() - t), "s", flush=True)
+        sys.exit()
     ator = Ator()
     for cena in json.load(open(sys.argv[1])):
         if len(sys.argv) < 3 or cena["name"] in sys.argv[2:]:

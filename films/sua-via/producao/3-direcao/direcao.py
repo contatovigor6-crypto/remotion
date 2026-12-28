@@ -177,7 +177,8 @@ plano('p22_dois',d,[('z_fila',a),('i_to',b),('m_proximo',e)],
   keys=dict(gx=[[0,0],[a+.9,0],[a+1.02,16],[b-.42,16],[b-.3,0],[d,0]],yaw=[[0,0],[a+.95,0],[a+1.3,-6],[b-.5,-6],[b-.2,0],[d,0]],lid=[[0,.12],[b,.3],[e,.3],[e+.12,-.1],[d,-.1]],brow=[[0,0],[a+1.05,8],[b-.35,0],[b,-6],[e,-4],[e+.15,9],[d,9]],pitch=[[0,0],[b,0],[b+.25,5],[e,5],[e+.2,-1],[d,-1]])),
   dict(name='p22_dois_z',image='out/img/dois.png',caixa=cx('dois_z'),escala=2.0,falas=[('z_fila',a)],seed=38,emo=3,vida=.6,lip=1.2,pose=.8,blinks=[1.5,d-.5],
   keys=dict(gx=[[0,-15],[b+.25,-15],[b+.4,0],[d,0]],yaw=[[0,9],[a,10],[b+.15,10],[b+.5,2],[d,2]],pitch=[[0,0],[a,3],[b+.2,2],[b+.42,8],[b+.7,0],[d,0]],roll=[[0,-3],[a,-5],[b+.15,-5],[b+.5,0],[d,0]],brow=[[0,10],[a,14],[b+.25,12],[b+.5,4],[d,4]],smile=[[0,.15],[b+.25,.1],[b+.5,.6],[d,.6]]))],
- img='dois',seed=39,cam=dict(zoom=[[0,1.05],[d,1.14]],px=[[0,-7],[d,7]],mao=.5),luz=dict(amb=1.0,pisca=.04),nevoa=.06,poeira=.8,sons=[('campainha',e-.12)])
+ img='dois',seed=39,colagens=[dict(arq='out/tex/senha.npy',quad=[[394,709],[487,701],[489,793],[400,796]],modo='tinta',blur=0,forca=.9)],
+ gestos=[dict(c=[x,y],r=[l,l*1.9],giro=[[0,-g],[1.6,g],[3.2,-g*.6],[4.2,g]],eixo=[0,l*2.4],x=[[0,0],[1.9,g*.8],[4.0,-g*.6]]) for x,y,l,g in ((82,400,30,1.6),(246,415,26,-1.8),(332,410,30,1.3))],cam=dict(zoom=[[0,1.05],[d,1.14]],px=[[0,-7],[d,7]],mao=.5),luz=dict(amb=1.0,pisca=.04),nevoa=.06,poeira=.8,sons=[('campainha',e-.12)])
 
 # 23. a esperança
 a=.44; d=a+dur('i_curativo')+.08

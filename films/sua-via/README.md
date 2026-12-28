@@ -10,7 +10,7 @@ O roteiro, o elenco e a lista de planos estão em [ROTEIRO.md](ROTEIRO.md).
 Os personagens não representam pessoas reais e **as vozes são sintéticas**: nasceram de descrições por escrito,
 sem imitar nem clonar a voz de ninguém. Imagens, vozes e movimento dos rostos foram gerados com modelos de
 inteligência artificial abertos, numa máquina comum, sem placa de vídeo. Só os efeitos sonoros vieram de fora:
-são da Epidemic Sound, licenciados para este filme.
+são da Epidemic Sound, baixados pela biblioteca do Higgsfield para este vídeo (veja a nota ³ em Licenças).
 
 ## Abrir
 
@@ -263,7 +263,9 @@ imagem entra como número em `direcao.py` e `caixas.json`.
 ² Não é uma licença livre comum. Tem restrições de uso, exige avisar que o conteúdo foi gerado por máquina e
 pede licença paga para empresas com receita anual a partir de US$ 10 milhões.
 
-³ Licenciados para este filme. Quem for publicar deve confirmar que a assinatura cobre o canal de exibição.
+³ Pela regra da ferramenta que os forneceu (Higgsfield), cada download vale para um som em um vídeo: outro filme, ou
+uma nova versão deste, pede novos downloads. Os termos completos não vieram junto com os arquivos; quem for publicar deve
+confirmar no Higgsfield ou na Epidemic Sound se o canal de exibição está coberto.
 
 ⁴ Gratuita para pessoas, organizações sem fins lucrativos e empresas com até 3 funcionários. As demais
 precisam de uma licença de empresa: [remotion.pro/license](https://www.remotion.pro/license).

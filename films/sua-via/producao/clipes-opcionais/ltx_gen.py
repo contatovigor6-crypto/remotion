@@ -1,5 +1,5 @@
 """Anima uma imagem com o LTX-Video 2B destilado (8 passos), todo na CPU.
-uso: python ltx_gen.py clipes.json [nome ...]  -> out/clipe/<nome>.npy (N, 1024, 576, 3), 25 fps"""
+uso: python ltx_gen.py clipes.json [nome ...]  -> out/clipe/<nome>.npy (N, 1920, 1080, 3), 25 fps, já ampliado"""
 import sys,json,hashlib,os,time,gc,numpy as np,torch,cv2,openvino as ov
 NT=os.environ.get('NT','4'); O='../models/ltxv/ov/'; c=ov.Core(); t0=time.time(); log=lambda *a: print(f'[{time.time()-t0:6.1f}]',*a,flush=True); os.makedirs('out/clipe',exist_ok=True)
 cfg={'INFERENCE_NUM_THREADS':NT,'PERFORMANCE_HINT':'LATENCY'}
@@ -31,5 +31,14 @@ for n,z in L.items():
         if y>0: k[:OV*32]=e
         if y+TH<h: k[-OV*32:]=e[::-1]
         out[:,:,y*32:(y+TH)*32]+=q*k[None,None,:,None]; wt[:,:,y*32:(y+TH)*32]+=k[None,None,:,None]
-    q=((out/wt).transpose(1,2,3,0)/2+.5).clip(0,1); np.save(f'out/clipe/{n}.npy',(q*255).round().astype('uint8')); log(n,'decodificado',round(time.time()-t1,1),'s',q.shape)
+    q=((out/wt).transpose(1,2,3,0)/2+.5).clip(0,1); log(n,'decodificado',round(time.time()-t1,1),'s',q.shape); t1=time.time()
     i=np.linspace(0,len(q)-1,6).astype(int); cv2.imwrite(f'out/clipe/{n}.jpg',np.concatenate([cv2.resize((q[a]*255).astype('uint8'),(270,480),interpolation=cv2.INTER_AREA) for a in i],1)[:,:,::-1])
+    np.save(f'out/clipe/{n}_bruto.npy',(q*255).round().astype('uint8'))
+del dec; gc.collect()
+if os.environ.get('AMPLIA','1')=='1':
+    m=c.read_model('../models/aux/realesr_x4v3.onnx'); up=None
+    for n in L:
+        q=np.load(f'out/clipe/{n}_bruto.npy'); t1=time.time()
+        if up is None: m.reshape([1,3,*q.shape[1:3]]); up=c.compile_model(m,'CPU',cfg)
+        r=np.stack([cv2.resize((up([f.astype('f').transpose(2,0,1)[None]/255])[0][0].transpose(1,2,0).clip(0,1)*255).round().astype('uint8'),(1080,1920),interpolation=cv2.INTER_AREA) for f in q])
+        np.save(f'out/clipe/{n}.npy',r); log(n,'ampliado',round(time.time()-t1,1),'s',r.shape)

@@ -2757,9 +2757,9 @@
   "name": "p22_dois_ivo",
   "image": "out/img/dois.png",
   "caixa": [
-   288,
-   400,
-   200
+   168,
+   408,
+   138
   ],
   "escala": 2.0,
   "seed": 37,
@@ -2909,9 +2909,9 @@
   "name": "p22_dois_z",
   "image": "out/img/dois.png",
   "caixa": [
-   288,
-   400,
-   200
+   434,
+   455,
+   142
   ],
   "escala": 2.0,
   "seed": 38,
