@@ -136,6 +136,7 @@ brasileiro ("tchi/dji") e `cortar.py` separa uma gravação em falas pelos silê
 | `python klein_gen.py planos.json textos && python klein_gen.py planos.json imagens` | A imagem de cada plano, sempre a partir das referências. `klein_dec.py` roda sozinho a cada uma. | a medir |
 | `mv out/img/rua.png out/img/rua_bruta.png`<br>`python limpar.py out/img/rua_bruta.png out/img/rua.png x0,y0,x1,y1` | Apaga os letreiros que o gerador inventou na imagem da rua. A região usada foi `0,170,108,350`. | a medir |
 | `mv out/img/fila.png out/img/fila_bruta.png`<br>`python cabeca.py` | Na imagem da fila, troca as cabeças que o gerador inventou pelas da Marlene e do Ivo. | a medir |
+| `python folha.py` | Imprime "VOCÊ ECONOMIZOU R$ 0,00" na folha curva que o Ivo segura. | segundos |
 | `PYTHONHASHSEED=0 python texturas.py cupom titulo` | Cupom da impressora e título impresso. | a medir |
 | `python cracha.py` | Crachá da Marlene. | a medir |
 

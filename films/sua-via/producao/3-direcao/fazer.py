@@ -1,5 +1,6 @@
 """Refaz só o que mudou. Cada resultado guarda a assinatura do que o gerou (definição, arquivos de entrada e o próprio script).
-uso: python fazer.py rostos [nome ...]     anima os rostos de rostos.json, um de cada vez, com todos os núcleos
+uso: python fazer.py preparo                amplia, mede a profundidade e recorta a pessoa de cada imagem de filmagem.json
+     python fazer.py rostos [nome ...]     anima os rostos de rostos.json, quatro por vez, um núcleo para cada
      python fazer.py planos [nome ...]     filma os planos de filmagem.json, três por vez
      TUDO=1 refaz mesmo sem mudança; um nome vale para todos os que começam por ele"""
 import hashlib
@@ -36,10 +37,31 @@ def pendentes(lista, saida, entradas, nomes):
     return r
 
 
-def rostos(nomes):
+def preparo(_):
+    from plano import preparar
+
+    for a in sorted({j["image"] for j in json.load(open("filmagem.json")) if "image" in j}):
+        t = time.time()
+        if os.path.exists(a):
+            preparar(a)
+            print(f"{a} preparada em {time.time() - t:.1f} s", flush=True)
+        else:
+            print("fica para depois:", a, flush=True)
+
+
+def rostos(nomes, juntos=4):
     entradas = lambda j: [j["image"], *([j["audio"]] if "audio" in j else []), *(["out/prep/" + os.path.basename(j["image"])[:-4] + ".npz"] if j.get("grande") else [])]
     lista = pendentes(json.load(open("rostos.json")), lambda j: f"out/rosto/{j['name']}/frames.npy", entradas, nomes)
-    print(len(lista), "rostos por fazer:", ", ".join(j["name"] for j, *_ in lista), flush=True)
+    if len(lista) > 1 and "FILHO" not in os.environ:  # reparte pelos quadros, do maior para o menor
+        quadros = {r["rosto"]: round(p["dur"] * 25) for p in json.load(open("filmagem.json")) for r in p.get("rostos", [])}
+        turmas = [[0] for _ in range(juntos)]
+        for j, *_ in sorted(lista, key=lambda x: -quadros.get(x[0]["name"], 0)):
+            t = min(turmas, key=lambda t: t[0])
+            t[0] += quadros.get(j["name"], 0) + 12
+            t.append(j["name"])
+        print(len(lista), "rostos por fazer:", turmas, flush=True)
+        vivos = [subprocess.Popen([sys.executable, "fazer.py", "rostos", *t[1:]], env={**os.environ, "NT": "1", "FILHO": "1"}) for t in turmas if len(t) > 1]
+        sys.exit(max(v.wait() for v in vivos))
     if lista:
         from rosto import Ator
 
@@ -71,4 +93,4 @@ def planos(nomes, juntos=3):
 
 
 if __name__ == "__main__":
-    {"rostos": rostos, "planos": planos}[sys.argv[1]](sys.argv[2:])
+    {"preparo": preparo, "rostos": rostos, "planos": planos}[sys.argv[1]](sys.argv[2:])

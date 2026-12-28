@@ -8,7 +8,7 @@ import os
 import subprocess
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-FILME = "/home/user/remotion/films/sua-via"
+FILME = os.environ.get("FILME", "/home/user/remotion/films/sua-via")
 FPS = 25
 PERTO = 2  # quadros: legenda que começa ou acaba tão perto de um corte encaixa no corte
 

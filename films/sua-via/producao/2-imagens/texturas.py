@@ -108,7 +108,7 @@ class Papel:
         print(saida, q.shape, flush=True)
 
 
-def cupom(dur, linhas_s=4.0, w=1080, h=1560, ini=-4.5, furos=True, saida="out/tex/cupom.npy"):
+def cupom(dur, linhas_s=4.0, w=1080, h=2964, ini=-4.5, furos=True, saida="out/tex/cupom.npy"):
     """o cupom que não acaba: em t = 0 já saíram -ini * linhas_s linhas"""
     p = Papel(w, h, furos)
     for l in CUPOM * (1 + int(max(0, dur - ini) * linhas_s) // len(CUPOM)):
@@ -116,7 +116,7 @@ def cupom(dur, linhas_s=4.0, w=1080, h=1560, ini=-4.5, furos=True, saida="out/te
     p.rolar(dur, linhas_s, ini, saida)
 
 
-def titulo(dur, linhas_s=14.0, w=1080, h=1560, ini=1.08, furos=True, saida="out/tex/titulo.npy"):
+def titulo(dur, linhas_s=14.0, w=1080, h=2964, ini=1.08, furos=True, saida="out/tex/titulo.npy"):
     """a via do cliente: até `ini` só o papel em branco com o picote; depois o letreiro de sustenidos sai de uma vez e fica"""
     p = Papel(w, h, furos)
     for palavra in ("SUA", "VIA"):
