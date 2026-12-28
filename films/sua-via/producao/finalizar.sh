@@ -12,7 +12,7 @@ tmp=$(mktemp -d "$(dirname "$saida")/tmp_finalizar_XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 
 ff() { ffmpeg -hide_banner -nostdin -y -loglevel error "$@"; }
-conta() { awk "BEGIN {print $1}"; }
+conta() { awk "BEGIN {print ($1)}"; } # com parênteses: sem eles o awk lê "a > b" como gravar no arquivo b
 duracao=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$entrada")
 
 # ---- som
@@ -48,9 +48,10 @@ echo "som: $original -> $i_final LUFS, $tp_final dBTP, LRA $lra_final ($(sed -n 
 # 6 Mbps, ou o que couber em 68 MB se o filme crescer.
 video=$(conta "int(($duracao * 6000 < 68000 * 8 - $duracao * 330) ? 6000 : 68000 * 8 / $duracao - 330)")
 # O grão é ruído de média zero em volta de 128: grainmerge soma e devolve o 128, sem clarear nem escurecer.
+# Ele só mexe na luminância: nos planos de cor, "normal" devolve o filme (opacidade 0 devolveria o cinza do grão).
 filtro="[0:v]format=yuv444p,chromashift=cbh=-1:crh=1:edge=smear[v];
 	color=black:size=1080x1920:rate=25,format=yuv444p,lutyuv=y=128:u=128:v=128,noise=c0_seed=214:c0_strength=${GRAO:-13}:c0_flags=t,gblur=sigma=0.6:planes=1[grao];
-	[v][grao]blend=c0_mode=grainmerge:c1_opacity=0:c2_opacity=0:shortest=1,format=yuv420p[saida]"
+	[v][grao]blend=c0_mode=grainmerge:c1_mode=normal:c2_mode=normal:shortest=1,format=yuv420p[saida]"
 x264=(-c:v libx264 -preset slow -profile:v high -b:v "${video}k" -maxrate "$((video * 2))k" -bufsize "$((video * 3))k" -g 50 -bf 3 -aq-mode 3 -r 25
 	-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -passlogfile "$tmp/passada")
 ff -i "$entrada" -filter_complex "$filtro" -map "[saida]" "${x264[@]}" -pass 1 -an -f null /dev/null

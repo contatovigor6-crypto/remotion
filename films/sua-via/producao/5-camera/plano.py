@@ -129,6 +129,7 @@ class Rosto:
         novo += det * up(conf)[..., None]
         if self.limpa:
             c = up(cv2.remap(self.contorno, self.grade + fl, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE))[..., None]
+            self.agora = c[..., 0]  # contorno da pessoa neste quadro, para a luz acompanhar a cabeça
             k = (0, 0)
             liso = cv2.GaussianBlur(novo * (1 - c), k, 5) / (cv2.GaussianBlur(1 - c, k, 5)[..., None] + 1e-3)
             novo = novo * c + liso * (1 - c)
@@ -207,6 +208,24 @@ def filmar(j, previa):
     hw, hh = W // 2, H // 2
     gx, gy = np.meshgrid(np.arange(hw, dtype=np.float32) * 2 + 0.5, np.arange(hh, dtype=np.float32) * 2 + 0.5)
     corpo = cv2.GaussianBlur(pessoa, (0, 0), 14)
+    # luz de lanterna: na borda da silhueta a profundidade dá um degrau, que não é superfície. Ali a normal volta a encarar a câmera,
+    # o fundo recebe a luz da distância do fundo e a pessoa faz sombra nele; sem isso ela ganha um contorno claro em volta.
+    elipse = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+    perto = cv2.GaussianBlur(cv2.dilate(pessoa, elipse(61)), (0, 0), 7).clip(0, 1)
+    longe = cv2.GaussianBlur(cv2.erode(prof, elipse(61)), (0, 0), 12)
+    inclina = np.hypot(relevo[..., 0], relevo[..., 1]) / np.maximum(relevo[..., 2], 0.05)
+    liso = 1 / (1 + (inclina / 1.3) ** 4)
+
+    def para_luz(gente):
+        """normais, profundidade e sombra na parede, dada a máscara da pessoa no quadro"""
+        dentro = cv2.GaussianBlur(cv2.erode(gente, elipse(9)), (0, 0), 1.8)
+        vale = dentro * liso + (1 - dentro) * (1 - perto)
+        frente = relevo * np.dstack([vale, vale, np.ones_like(vale)])
+        frente /= np.linalg.norm(frente, axis=2, keepdims=True)
+        s = cv2.warpAffine(gente, np.float32([[1.07, 0, -0.07 * hw / 2 - 26], [0, 1.07, -0.07 * hh / 2 - 22]]), (hw, hh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        return [m.astype(np.float32) for m in (frente, prof * dentro + longe * (1 - dentro), cv2.GaussianBlur(s, (0, 0), 11) * (1 - dentro))]
+
+    parada = para_luz(pessoa)
     alt = np.linspace(1.15, 0.25, hh, dtype=np.float32)[:, None]  # o alto do corpo oscila mais que a base
     nevoa = ruido(sd + 5)
     riscos = [chuva(sd + 7, 260, 46, 1), chuva(sd + 8, 120, 90, 1), chuva(sd + 9, 40, 170, 2)] if j.get("chuva") else []
@@ -284,6 +303,15 @@ def filmar(j, previa):
             amb *= 1 + luz["pisca"] * min(0, onda(t, sd + 21, (7.3, 11.9, 1.7), (0.5, 0.35, 0.5)))
         G = np.full((hh, hw, 3), amb, np.float32) * np.array(luz.get("cor", [1, 1, 1]), np.float32)
         rl = cv2.remap(relevo, U / 2, V / 2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        if luz.get("fachos"):
+            vivos, mascaras = [r for r in rostos if getattr(r, "limpa", False)], parada
+            if vivos:
+                gente = cv2.resize(pessoa, (TW, TH), interpolation=cv2.INTER_LINEAR)
+                for r in vivos:
+                    m, g = r.masc[..., 0], gente[r.y0 : r.y1, r.x0 : r.x1]
+                    g[:] = g * (1 - m) + r.agora * m
+                mascaras = para_luz(cv2.resize(gente, (hw, hh), interpolation=cv2.INTER_AREA))
+            rf, dl, sb = (cv2.remap(m, U / 2, V / 2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for m in mascaras)
         for f in luz.get("fachos", []):  # facho de lanterna ou farol: caminho [[t, x, y], ...]
             fx = curva([[k[0], k[1]] for k in f["caminho"]], t) + f.get("treme", 1) * onda(t, sd + 31, (0.9, 2.3, 4.1), (7, 4, 1.5))
             fy = curva([[k[0], k[2]] for k in f["caminho"]], t) + f.get("treme", 1) * onda(t, sd + 32, (0.8, 2.1, 4.4), (7, 4, 1.5))
@@ -291,8 +319,8 @@ def filmar(j, previa):
             perfil = np.exp(-(r**2) * 1.5) + 0.34 * np.exp(-((r / 1.9) ** 2)) + f.get("anel", 0.1) * np.exp(-((r - 1.02) ** 2) / 0.006)
             lado = np.dstack([(fx - gx) / 900, (fy - gy) / 900, np.full_like(gx, 0.9)])
             lado /= np.linalg.norm(lado, axis=2, keepdims=True)
-            som = 0.45 + 0.75 * np.clip((rl * lado).sum(2), 0, 1)
-            G += (perfil * som * (0.55 + 0.75 * dq) * curva(f.get("forca"), t, 1.0))[..., None] * np.array(f.get("cor", [1.0, 0.95, 0.84]), np.float32)
+            som = 0.45 + 0.75 * np.clip((rf * lado).sum(2), 0, 1)
+            G += (perfil * som * (0.55 + 0.75 * dl) * (1 - f.get("sombra", 0.8) * sb) * curva(f.get("forca"), t, 1.0))[..., None] * np.array(f.get("cor", [1.0, 0.95, 0.84]), np.float32)
         for k in luz.get("laterais", []):  # luz rasante com direção: poste, relâmpago, letreiro
             v = np.array(k["dir"], np.float32)
             v /= np.linalg.norm(v)
@@ -328,7 +356,7 @@ def filmar(j, previa):
         if saida:
             saida.stdin.write(q.tobytes())
         else:
-            folha.append(cv2.resize(q, (360, 640), interpolation=cv2.INTER_AREA))
+            folha.append(cv2.resize(q, (int(os.environ.get("LARG", 360)), int(os.environ.get("LARG", 360)) * 16 // 9), interpolation=cv2.INTER_AREA))
     if saida:
         saida.stdin.close()
         saida.wait()

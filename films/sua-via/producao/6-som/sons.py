@@ -233,7 +233,7 @@ def computador():
 def pancadas():
     l=[(float(e[0]),float(e[1]) if len(e)>1 else 1.) for p in ('p09_parcela','p10_porta') for e in evs(p,'pancada')]; c=ini('p11_sussurro')
     for k,(t,f) in enumerate(l):
-        y,g=pancada(k,f,k==len(l)-1); y=vol(y,-11.2+20*np.log10(f)*1.1); n=len(y); prox=l[k+1][0] if k+1<len(l) else c; y=y*curva(t-g,n,[(prox-.02,0),(prox+.12,-13),(prox+.45,-32),(prox+.9,-60)]); poe('Efeitos',f'Pancada {k+1} na porta',f'fx_pancada_{k+1}',t,borda(y,0,.1),g)
+        y,g=pancada(k,f,k==len(l)-1); y=vol(y,-10.6+20*np.log10(f)*1.1); n=len(y); prox=l[k+1][0] if k+1<len(l) else c; y=y*curva(t-g,n,[(prox-.02,0),(prox+.12,-13),(prox+.45,-32),(prox+.9,-60)]); poe('Efeitos',f'Pancada {k+1} na porta',f'fx_pancada_{k+1}',t,borda(y,0,.1),g)
     t=ev('p10_porta','morre_luz'); x=V.filtro(pega('lampada',1.828,2.02,.85,.001,.12),'high',500); poe('Efeitos','A lâmpada apaga','fx_lampada_apaga',t,sala(vol(x,-24),.2),golpe(x),marcas=[])
     if evs('p11_sussurro','pancada_longe'): f=evs('p11_sussurro','pancada_longe')[0]; y,g=pancada(1,1.); y=V.filtro(V.filtro(y[:int((g+.55)*SR)],'low',420),'high',45); poe('Efeitos','Pancada surda, longe','fx_pancada_longe',f[0],borda(sala(vol(y,-25.5+20*np.log10(float(f[1] if len(f)>1 else .5)/.5)),.35,V.LOJA,.5),0,.2),g)
 @cena('p12_microfone')

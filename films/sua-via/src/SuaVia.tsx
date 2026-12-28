@@ -210,7 +210,7 @@ export const SuaVia = () => (
 				name="214 dias depois do fim do mundo."
 				from={13}
 				durationInFrames={55}
-				style={{top: 300}}
+				style={{top: 146}}
 			>
 				214 dias depois do fim do mundo.
 			</Letreiro>
@@ -380,7 +380,7 @@ export const SuaVia = () => (
 				name="Ivo: Quantos metros tem isso?!"
 				from={1061}
 				durationInFrames={44}
-				style={{fontStyle: 'normal'}}
+				style={{fontStyle: 'normal', bottom: 905}}
 			>
 				Quantos metros tem isso?!
 			</Legenda>
@@ -388,7 +388,7 @@ export const SuaVia = () => (
 				name="Marlene: São os cupons, senhor."
 				from={1105}
 				durationInFrames={42}
-				style={{fontStyle: 'normal'}}
+				style={{fontStyle: 'normal', bottom: 345}}
 			>
 				São os cupons, senhor.
 			</Legenda>

@@ -109,20 +109,21 @@ o projeto.
 
 ### Passo a passo
 
-Nas tabelas, **a medir** é um tempo ainda não cronometrado; **a confirmar** é um passo que depende de um script ou de
-um dado que ainda não está nesta pasta.
+Os tempos foram medidos numa máquina de 4 núcleos e 16 GB, sem placa de vídeo. Um traço (—) é um passo que não
+foi cronometrado.
 
 **1. Vozes** (ambiente `voz`)
 
 | Comando | O que faz | Tempo |
 |---|---|---|
-| `for f in j1.json falas_vd*.json; do python tts_vd.py $f; done` | Primeiras tomadas. A voz de cada personagem nasce de uma descrição por escrito. | a medir |
-| `for f in falas_final.json falas_c[0-9]*.json; do python tts_cont.py $f; done` | Continua uma tomada aprovada com falas novas, para o personagem manter a mesma voz. | a medir |
-| `../imagem/bin/python cpf_fantasma.py` | Faz o sussurro do começo a partir do "CPF" dito no balcão. | a medir |
-| `../imagem/bin/python grito.py out/voz/o2_metros_4.wav out/voz/grito_f.wav 1.42 1.02` | Faz o grito do Ivo a partir da voz dele: sobe o tom e abre a garganta. | a medir |
-| `python confere.py out/voz/*.wav` | Mostra fonemas, altura da voz e trechos falados de cada tomada. | a medir |
-| `OPT=-t python asr.py out/voz/*.wav` | Transcreve, para conferir se todas as palavras estão lá. | a medir |
-| `python escolha_vozes.py` | Recorta as tomadas aprovadas e grava `tomadas.json`, a lista que o resto do filme usa. | a medir |
+| `for f in j1.json falas_vd*.json; do python tts_vd.py $f; done` | Primeiras tomadas. A voz de cada personagem nasce de uma descrição por escrito. | — |
+| `for f in falas_final.json falas_c[0-9]*.json; do python tts_cont.py $f; done` | Continua uma tomada aprovada com falas novas, para o personagem manter a mesma voz. | — |
+| `../imagem/bin/python cpf_fantasma.py` | Faz o sussurro do começo a partir do "CPF" dito no balcão. | — |
+| `../imagem/bin/python proximo_cantado.py` | Entoa o "Próximo!" do alto-falante a partir da tomada seca, reforçando as sílabas que o efeito de alto-falante esconderia. | segundos |
+| `../imagem/bin/python grito.py out/voz/o2_metros_4.wav out/voz/grito_f.wav 1.42 1.02` | Faz o grito do Ivo a partir da voz dele: sobe o tom e abre a garganta. | — |
+| `python confere.py out/voz/*.wav` | Mostra fonemas, altura da voz e trechos falados de cada tomada. | — |
+| `OPT=-t python asr.py out/voz/*.wav` | Transcreve, para conferir se todas as palavras estão lá. | uns 10 s por fala |
+| `python escolha_vozes.py` | Recorta as tomadas aprovadas e grava `tomadas.json`, a lista que o resto do filme usa. | — |
 
 Para ouvir o sotaque de perto: `tempos.py` mostra a hora de cada fonema, `chiado.py` mede se o "ti/di" saiu
 brasileiro ("tchi/dji") e `cortar.py` separa uma gravação em falas pelos silêncios.
@@ -131,14 +132,14 @@ brasileiro ("tchi/dji") e `cortar.py` separa uma gravação em falas pelos silê
 
 | Comando | O que faz | Tempo |
 |---|---|---|
-| `bash fontes.sh && python fontes_ttf.py` | Baixa a VT323 e a Barlow e converte para TTF. | a medir |
-| `python klein_gen.py mestre.json textos && python klein_gen.py mestre.json imagens` | Retratos de referência de Ivo, de Marlene e da farmácia. | a medir |
-| `python klein_gen.py planos.json textos && python klein_gen.py planos.json imagens` | A imagem de cada plano, sempre a partir das referências. `klein_dec.py` roda sozinho a cada uma. | a medir |
-| `mv out/img/rua.png out/img/rua_bruta.png`<br>`python limpar.py out/img/rua_bruta.png out/img/rua.png x0,y0,x1,y1` | Apaga os letreiros que o gerador inventou na imagem da rua. A região usada foi `0,170,108,350`. | a medir |
-| `mv out/img/fila.png out/img/fila_bruta.png`<br>`python cabeca.py` | Na imagem da fila, troca as cabeças que o gerador inventou pelas da Marlene e do Ivo. | a medir |
+| `bash fontes.sh && python fontes_ttf.py` | Baixa a VT323 e a Barlow e converte para TTF. | — |
+| `python klein_gen.py mestre.json textos && python klein_gen.py mestre.json imagens` | Retratos de referência de Ivo, de Marlene e da farmácia. | — |
+| `python klein_gen.py planos.json textos && python klein_gen.py planos.json imagens` | A imagem de cada plano, sempre a partir das referências. `klein_dec.py` roda sozinho a cada uma. | 1 a 5 min por imagem |
+| `mv out/img/rua.png out/img/rua_bruta.png`<br>`python limpar.py out/img/rua_bruta.png out/img/rua.png x0,y0,x1,y1` | Apaga os letreiros que o gerador inventou na imagem da rua. A região usada foi `0,170,108,350`. | — |
+| `mv out/img/fila.png out/img/fila_bruta.png`<br>`python cabeca.py` | Na imagem da fila, troca as cabeças que o gerador inventou pelas da Marlene e do Ivo. | — |
 | `python folha.py` | Imprime "VOCÊ ECONOMIZOU R$ 0,00" na folha curva que o Ivo segura. | segundos |
-| `PYTHONHASHSEED=0 python texturas.py cupom titulo` | Cupom da impressora e título impresso. | a medir |
-| `python cracha.py` | Crachá da Marlene. | a medir |
+| `PYTHONHASHSEED=0 python texturas.py cupom titulo` | Cupom da impressora e título impresso. | segundos |
+| `python cracha.py` | Crachá da Marlene. | segundos |
 
 As imagens saem em duas etapas (`textos`, depois `imagens`) para a memória ser devolvida entre uma e outra.
 O `PYTHONHASHSEED=0` faz as falhas de tinta do cupom saírem iguais toda vez.
@@ -147,7 +148,7 @@ O `PYTHONHASHSEED=0` faz as falhas de tinta do cupom saírem iguais toda vez.
 
 | Comando | O que faz | Tempo |
 |---|---|---|
-| `python cenas.py` | Lê `direcao.py`, `tomadas.json` e `caixas.json` (posição do rosto em cada imagem, **a confirmar**); calcula os tempos e grava `rostos.json`, `filmagem.json` e `montagem.json`. | a medir |
+| `python cenas.py` | Lê `direcao.py`, `tomadas.json` e `caixas.json` (posição do rosto em cada imagem); calcula os tempos e grava `rostos.json`, `filmagem.json` e `montagem.json`. | segundos |
 
 É aqui que se dirige o filme: mude `direcao.py`, rode `cenas.py` e depois `python fazer.py rostos` e `python fazer.py planos`,
 que refazem só o que mudou.
@@ -156,9 +157,10 @@ que refazem só o que mudou.
 
 | Comando | O que faz | Tempo |
 |---|---|---|
-| `python tabelas.py && python dividir.py` | Prepara o motor (uma vez): extrai as tabelas do Ditto e divide a rede de deformação em três partes. | a medir |
-| `python rosto.py rostos.json` | Anima os rostos: a boca segue o áudio; olhar, pálpebras, sobrancelhas, sorriso e cabeça seguem os quadros-chave da direção. | a medir |
-| `python sincronia.py` | Mede a abertura da boca quadro a quadro e compara com o volume da fala, para achar atraso. | a medir |
+| `python tabelas.py && python dividir.py` | Prepara o motor (uma vez): extrai as tabelas do Ditto e divide a rede de deformação em três partes. | — |
+| `python rosto.py rostos.json ouvir` | Ouve cada fala e guarda o movimento que ela pede (opcional: sem isso, o passo seguinte faz sozinho). | 15 s a 2 min por fala |
+| `python fazer.py rostos` | Anima os rostos, quatro por vez. A boca segue o áudio e o texto (`visemas.py` descobre a hora de cada som: abre nas vogais, fecha em m, p e b); olhar, pálpebras, sobrancelhas, sorriso e cabeça seguem os quadros-chave da direção. | uns 30 min para os 30 rostos |
+| `python labios.py` | Confere o sincronismo: compara, quadro a quadro, a abertura da boca com a energia das vogais e mostra o atraso. `sincronia.py` faz o mesmo com o volume e conta as piscadas. | uns 5 s por rosto |
 
 <details>
 <summary>Acelerar o motor (opcional)</summary>
@@ -186,25 +188,28 @@ isso acontece, `motor/calib.npz` já foi gravado.
 
 | Comando | O que faz | Tempo |
 |---|---|---|
-| `python plano.py filmagem.json` | Filma cada plano em `out/plano/`: profundidade, paralaxe, luz, chuva, névoa e poeira. | a medir |
-| `python crt.py 1.64 "0.24:i,0.92:v"` | O close da tela (`p16_tela`), que não passa por `plano.py`. Recebe a duração do plano em `montagem.json` e, para cada toque de tecla (`sons` do plano 16 em `direcao.py`), o tempo e a letra digitada. As letras deste exemplo não são as do filme: **a confirmar**. | a medir |
+| `python fazer.py preparo` | Amplia as imagens, calcula a profundidade e recorta as pessoas (uma vez por imagem). | 20 a 40 s por imagem |
+| `python fazer.py planos` | Filma cada plano em `out/plano/`: profundidade, paralaxe, luz, chuva, névoa e poeira. | uns 10 min para os 28 planos |
+| `python crt.py 1.64 "0.24:m,0.92:o"` | O close da tela (`p16_tela`), que não passa por `plano.py`. Recebe a duração do plano em `montagem.json` e, para cada toque de tecla (`sons` do plano 16 em `direcao.py`), o tempo e a letra digitada. | segundos |
 
 **6. Som**
 
 | Comando | O que faz | Tempo |
 |---|---|---|
-| `python trilha.py` | Compõe e toca a trilha original: a bossa "Por Gentileza" e a tensão "Horário Comercial". | a medir |
-| `FILME=../.. python sons.py` | Trata as falas para cada ambiente (com `voz_fx.py`), recorta os efeitos, mistura tudo e grava os clipes em `public/som/` e a lista em `som.json`. Cada som é preso a uma fala ou a um acontecimento de `direcao.py`: mudou a montagem, é só rodar de novo. | a medir |
+| `python trilha.py` | Compõe e toca a trilha original: a bossa "Por Gentileza" e a tensão "Horário Comercial". | — |
+| `FILME=../.. python sons.py` | Trata as falas para cada ambiente (com `voz_fx.py`), recorta os efeitos, mistura tudo e grava os clipes em `public/som/` e a lista em `som.json`. Cada som é preso a uma fala ou a um acontecimento de `direcao.py`: mudou a montagem, é só rodar de novo. | menos de 1 min |
 
 **7. Montagem**
 
 | Comando | O que faz | Tempo |
 |---|---|---|
-| `mkdir -p ../../public/planos && cp out/plano/*.mp4 ../../public/planos/` | Leva os planos para o projeto. Os sons já foram gravados lá. | a medir |
-| `python gerar_montagem.py --publica ../../public --saida ../../src/SuaVia.tsx` | Escreve a linha do tempo com planos, legendas e sons; avisa em "ATENÇÃO" o que não fechar. | a medir |
-| `cd ../.. && npm run render` | Renderiza o filme. | a medir |
-| `bash producao/finalizar.sh` | Grão e volume final, em `out/sua-via-final.mp4`. | a medir |
-| `cd oficina/work && python conferir_filme.py ../../out/sua-via-final.mp4` | Revisão técnica: formato, volume, quadros pretos ou parados e pranchas em `out/revisao/`. | a medir |
+| `mkdir -p ../../public/planos && cp out/plano/*.mp4 ../../public/planos/` | Leva os planos para o projeto. Os sons já foram gravados lá. | segundos |
+| `python gerar_montagem.py --publica ../../public --saida ../../src/SuaVia.tsx` | Escreve a linha do tempo com planos, legendas e sons; avisa em "ATENÇÃO" o que não fechar. | segundos |
+| `cd ../.. && npm run render` | Renderiza o filme. | uns 3 min |
+| `bash producao/finalizar.sh` | Grão e volume final, em `out/sua-via-final.mp4`. | uns 3 min |
+| `cd oficina/work && python conferir_filme.py ../../out/sua-via-final.mp4` | Revisão técnica: formato, volume, quadros pretos, parados ou sem cor e pranchas em `out/revisao/`. | — |
+
+Os passos 7 de uma vez só, de dentro da oficina: `FILME=../.. bash montar.sh`.
 
 **Clipes com LTX-Video (opcional).** O corte atual não usa. Para experimentar: `bash producao/modelos.sh clipes`
 (mais 11 GB) e, na oficina, `python ltx_conv.py dit`, `python ltx_conv.py vae`, `python t5_fluxo.py clipes.json` e

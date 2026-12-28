@@ -15,6 +15,9 @@ PERTO = 2  # quadros: legenda que começa ou acaba tão perto de um corte encaix
 # letreiro de abertura: entra 2 quadros depois do corte para o plano e some antes da legenda da fala
 LETREIRO = dict(texto="214 dias depois do fim do mundo.", plano="p01_escuro", segundos=2.2, antes_de="i_otimo")
 
+# legenda que cobriria uma piada escrita na imagem sobe: distância até a base do quadro, em pixels
+ALTURA = {"i_metros": 905, "m_cupons": 345}  # o papel com "VOCÊ ECONOMIZOU R$ 0,00 / VIA 412 DE 847"
+
 PLANOS = {
     "p00_olhos": "Os olhos",
     "p01_escuro": "Ivo no escuro",
@@ -139,7 +142,7 @@ def main():
     # ---- letreiro de abertura
     entra = next(q["de"] for q in planos if q["nome"] == LETREIRO["plano"]) + 2
     sai = min(entra + round(LETREIRO["segundos"] * FPS), next(de for fala, de, _ in tempos if fala == LETREIRO["antes_de"]) - 3)
-    trilhas.append(("Letreiro", [no("Letreiro", [f'name="{LETREIRO["texto"]}"', f"from={{{entra}}}", f"durationInFrames={{{sai - entra}}}", "style={{top: 300}}"], LETREIRO["texto"])]))
+    trilhas.append(("Letreiro", [no("Letreiro", [f'name="{LETREIRO["texto"]}"', f"from={{{entra}}}", f"durationInFrames={{{sai - entra}}}", "style={{top: 146}}"], LETREIRO["texto"])]))
     if sai - entra < 1.6 * FPS:
         avisos.append(f"o letreiro fica só {sai - entra} quadros na tela")
 
@@ -147,7 +150,7 @@ def main():
     for i, (fala, de, ate) in enumerate(tempos):
         ate = min([ate] + [t[1] for t in tempos[i + 1 : i + 2]])
         estilo = "italic" if fala in ITALICO else "normal"
-        clipes.append(no("Legenda", [f'name="{QUEM[fala[0]]}: {LEGENDAS[fala]}"', f"from={{{de}}}", f"durationInFrames={{{ate - de}}}", f"style={{{{fontStyle: '{estilo}'}}}}"], LEGENDAS[fala]))
+        clipes.append(no("Legenda", [f'name="{QUEM[fala[0]]}: {LEGENDAS[fala]}"', f"from={{{de}}}", f"durationInFrames={{{ate - de}}}", f"style={{{{fontStyle: '{estilo}'{f', bottom: {ALTURA[fala]}' if fala in ALTURA else ''}}}}}"], LEGENDAS[fala]))
         if ate - de < 12:
             avisos.append(f"a legenda de {fala} fica só {ate - de} quadros na tela")
     trilhas.append(("Legendas", clipes))
