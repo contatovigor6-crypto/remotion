@@ -50,7 +50,7 @@ def preparo(_):
 
 
 def rostos(nomes, juntos=4):
-    entradas = lambda j: [j["image"], *([j["audio"]] if "audio" in j else []), *(["out/prep/" + os.path.basename(j["image"])[:-4] + ".npz"] if j.get("grande") else [])]
+    entradas = lambda j: [j["image"], *([j["audio"]] if "audio" in j else []), *(["visemas.py"] if j.get("labios") else []), *(["out/prep/" + os.path.basename(j["image"])[:-4] + ".npz"] if j.get("grande") else [])]
     lista = pendentes(json.load(open("rostos.json")), lambda j: f"out/rosto/{j['name']}/frames.npy", entradas, nomes)
     if len(lista) > 1 and "FILHO" not in os.environ:  # reparte pelos quadros, do maior para o menor
         quadros = {r["rosto"]: round(p["dur"] * 25) for p in json.load(open("filmagem.json")) for r in p.get("rostos", [])}

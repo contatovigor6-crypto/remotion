@@ -5,6 +5,7 @@ gy + olha para cima, lid + fecha e - arregala, brow + ergue e - franze, smile + 
 import json,os
 import numpy as np,soundfile as sf
 from scipy.signal import resample_poly
+import visemas
 FPS=25
 V='out/voz/'
 # fala: (arquivo, início, fim)  -> preenchido depois de conferir as tomadas
@@ -31,7 +32,7 @@ if __name__=='__main__':
                 w=f"out/cena/{r['name']}.wav"; y=trilha_de_boca(quem,p['dur']); novo=not os.path.exists(w)
                 if not novo: velho,_=sf.read(w); novo=len(velho)!=len(y) or np.abs(velho-y).max()>1e-3
                 if novo: sf.write(w,y,24000,subtype='FLOAT')
-                r['audio']=w
+                r['audio']=w; r['labios']=[[n,round(a,3),visemas.TEXTO[n]] for n,a in quem]
             else: r['dur']=p['dur']
             R.append(r); rs.append(dict(rosto=r['name']))
         if p['k'].get('img') or p['k'].get('video'):

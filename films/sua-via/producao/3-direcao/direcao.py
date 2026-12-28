@@ -28,7 +28,7 @@ plano('p00_olhos',OLHOS,[('m_cpf',.08)],
 # 1. breu: clique da lanterna, só os olhos dele se mexem
 a=2.62; b=a+dur('i_otimo')+.2; d=b+dur('i_latim')+.06
 plano('p01_escuro',d,[('i_otimo',a),('i_latim',b)],
- [dict(image='out/img/ivo_escuro.png',caixa=cx('ivo_escuro'),falas=[('i_otimo',a),('i_latim',b)],seed=3,emo=4,vida=.55,lip=1.1,pose=.55,blinks=[.12,a-.3,b-.12],
+ [dict(image='out/img/ivo_escuro.png',caixa=cx('ivo_escuro'),falas=[('i_otimo',a),('i_latim',b)],seed=3,emo=4,vida=.55,lip=1.35,pose=.55,blinks=[.12,a-.3,b-.12],
   keys=dict(gx=[[0,0],[.42,0],[.52,17],[1.02,17],[1.14,-17],[1.62,-17],[1.74,0],[a-.35,0],[a-.2,-5],[b-.2,-5],[b-.08,0]],gy=[[0,0],[a-.42,0],[a-.25,11],[a-.02,9],[a+.2,0]],
    lid=[[0,-.05],[.4,-.05],[.52,-.22],[1.6,-.22],[1.72,-.45],[a-.55,-.4],[a-.28,.28],[b,.24],[b+.12,.05],[d,.1]],brow=[[0,-4],[1.6,-4],[1.76,14],[a-.5,12],[a-.22,-9],[b-.08,-9],[b+.1,12],[d,9]],
    pitch=[[0,0],[1.62,0],[1.78,-3],[a-.45,-2.5],[a-.1,3.5],[b,3],[b+.15,0],[d,.5]],yaw=[[0,0],[1.05,0],[1.2,2.5],[1.62,2.5],[1.78,0],[b-.08,0],[b+.15,-3],[d,-2.5]],roll=[[0,0],[b-.05,0],[b+.2,2.5],[d,2.5]]))],
@@ -51,7 +51,7 @@ plano('p03_nota',d,[('m_nota',a)],
 # 4. o medo vira cansaço
 a=.32; d=a+dur('i_mundo')+.05
 plano('p04_mundo',d,[('i_mundo',a)],
- [dict(image='out/img/ivo_balcao.png',caixa=cx('ivo_balcao'),falas=[('i_mundo',a)],seed=7,emo=4,vida=.9,lip=1.1,pose=.8,blinks=[.12,a+1.3],
+ [dict(image='out/img/ivo_balcao.png',caixa=cx('ivo_balcao'),falas=[('i_mundo',a)],seed=7,emo=4,vida=.9,lip=1.35,pose=.8,blinks=[.12,a+1.3],
   keys=dict(lid=[[0,-.25],[.1,-.25],[.34,.12],[d,.14]],brow=[[0,10],[.24,8],[a+.2,-6],[a+1.0,-6],[a+1.3,8],[d,5]],pitch=[[0,-2],[.3,2.5],[a+.8,1],[a+1.25,4],[d,2]],yaw=[[0,0],[a+.85,0],[a+1.25,-5],[a+1.75,4],[d,0]],smile=[[0,0],[d,-.15]]))],
  img='ivo_balcao',seed=8,cam=dict(zoom=[[0,1.1],[d,1.16]],px=[[0,10],[d,-8]],mao=1.0),luz=dict(amb=1.0,pisca=.05),nevoa=.05,poeira=.7,vida=1.3)
 
@@ -66,7 +66,7 @@ plano('p05_sistema',d,[('m_acabou',a),('m_sistema',b)],
 # 6. mostra o braço
 a=.04; b=a+dur('i_sangrando')+.2; d=b+dur('i_curat')+.1
 plano('p06_braco',d,[('i_sangrando',a),('i_curat',b)],
- [dict(image='out/img/ivo_braco.png',caixa=cx('ivo_braco'),falas=[('i_sangrando',a),('i_curat',b)],seed=11,emo=5,vida=.9,lip=1.1,pose=.85,blinks=[b-.14,d-.3],
+ [dict(image='out/img/ivo_braco.png',caixa=cx('ivo_braco'),falas=[('i_sangrando',a),('i_curat',b)],seed=11,emo=5,vida=.9,lip=1.35,pose=.85,blinks=[b-.14,d-.3],
   keys=dict(gx=[[0,-4],[b-.22,-4],[b-.08,6],[d,6]],gy=[[0,-13],[b-.26,-13],[b-.12,0],[d,0]],pitch=[[0,6],[b-.28,6],[b,0],[d,1]],brow=[[0,6],[b-.18,6],[b+.1,16],[d,14]],lid=[[0,0],[b,-.08],[d,0]],roll=[[0,-2],[b,-2],[b+.3,3],[d,3]]))],
  img='ivo_braco',seed=12,cam=dict(zoom=[[0,1.08],[d,1.15]],px=[[0,-10],[d,10]],mao=1.1),luz=dict(amb=1.0,pisca=.05),nevoa=.05,poeira=.7,vida=1.4)
 
@@ -80,7 +80,7 @@ plano('p07_cadastro',d,[('m_cadastro',a)],
 # 8. o último argumento
 a=.04; d=a+dur('i_dinheiro')+.08
 plano('p08_dinheiro',d,[('i_dinheiro',a)],
- [dict(image='out/img/ivo_balcao.png',caixa=cx('ivo_balcao'),falas=[('i_dinheiro',a)],seed=15,emo=0,vida=.8,lip=1.1,pose=.8,blinks=[.8],
+ [dict(image='out/img/ivo_balcao.png',caixa=cx('ivo_balcao'),falas=[('i_dinheiro',a)],seed=15,emo=0,vida=.8,lip=1.35,pose=.8,blinks=[.8],
   keys=dict(lid=[[0,.2],[.4,.7],[.85,.12],[d,0]],brow=[[0,-10],[.8,-12],[1.15,-4],[d,-12]],pitch=[[0,2],[.5,5],[1.0,-1],[d,1]],yaw=[[0,0],[1.0,0],[1.3,4],[1.65,-4],[1.95,2],[d,0]]))],
  img='ivo_balcao',seed=16,cam=dict(zoom=[[0,1.42],[d,1.52]],y=[[0,-120],[d,-132]],px=[[0,-8],[d,8]],mao=1.1),luz=dict(amb=1.0,pisca=.05),nevoa=.05,poeira=.7,vida=1.2)
 
@@ -94,9 +94,10 @@ plano('p09_parcela',d,[('m_parcela',a),('m_juros',b)],
 
 # 10. mais duas: a última mata a lâmpada
 plano('p10_porta',1.0,[],img='porta',seed=19,cam=dict(zoom=[[0,1.12],[1.0,1.18]],px=[[0,-8],[1.0,8]],mao=1.8),trancos=[[.16,1.6],[.58,2.4]],
- luz=dict(amb=[[0,.9],[.16,1.1],[.24,.5],[.36,.9],[.58,.85],[.62,.12],[1.0,.1]],laterais=[dict(dir=[0,.5,.6],cor=[1.0,.62,.25],forca=[[0,.3],[.58,.3],[.66,.7],[1.0,.6]])]),
+ luz=dict(amb=[[0,.9],[.16,1.1],[.24,.5],[.36,.9],[.58,.85],[.62,.12],[1.0,.1]],  # a rua continua acesa por baixo da porta
+  fachos=[dict(caminho=[[0,x,1430]],raio=230,treme=0,anel=0,forca=[[0,0],[.58,.1],[.64,.8],[1.0,.72]],cor=[1.0,.84,.6]) for x in (90,390,690,990)],laterais=[dict(dir=[0,.5,.6],cor=[1.0,.62,.25],forca=[[0,.3],[.58,.3],[.66,.7],[1.0,.6]])]),
  gestos=[dict(c=[288,470],r=[262,250],duro=2.2,esc=[[0,1.0],[.16,1],[.2,1.045],[.27,.992],[.36,1],[.58,1],[.62,1.075],[.7,.988],[.8,1.012],[.9,1.0]]),
-  *[dict(c=[x,y],r=[34,42],eixo=[0,-22],giro=[[0,0],[.1,g],[.16,0],[.24,-g*1.4],[.4,g],[.58,0],[.66,-g*1.8],[.82,g*1.2],[1.0,-g]],y=[[0,0],[.16,0],[.2,5],[.34,0],[.58,0],[.62,7],[.8,1],[1.0,3]]) for x,y,g in ((152,690,5),(270,695,-6),(516,650,7))]],nevoa=.16,nevoa_cor=[1.0,.72,.4],poeira=1.6,chuva=.35,sons=[('pancada',.16,1.0),('pancada',.58,1.4),('morre_luz',.6)])
+  *[dict(c=[x,y],r=[34,42],eixo=[0,-22],giro=[[0,0],[.1,g],[.16,0],[.24,-g*1.4],[.4,g],[.58,0],[.66,-g*1.8],[.82,g*1.2],[1.0,-g]],y=[[0,0],[.16,0],[.2,5],[.34,0],[.58,0],[.62,7],[.8,1],[1.0,3]]) for x,y,g in ((152,690,5),(270,695,-6),(516,650,7))]],nevoa=.1,nevoa_cor=[1.0,.72,.4],poeira=1.6,chuva=.35,sons=[('pancada',.16,1.0),('pancada',.58,1.4),('morre_luz',.6)])
 
 # 11. sussurro no escuro
 a=.04; b=a+dur('i_fala')+.14; d=b+dur('i_ta_la')+.04
@@ -140,8 +141,8 @@ plano('p17_impressora',1.6,[],img='impressora',seed=30,cam=dict(zoom=[[0,1.3],[.
 # 18. o grito, com a folha na mão; a câmera recua e mostra que ele está atolado em cupons até a cintura
 a=.26; b=a+dur('i_metros')+.1; d=b+dur('m_cupons')+.4
 plano('p18_papel',d,[('i_metros',a),('m_cupons',b)],
- [dict(image='out/img/ivo_papel.png',caixa=cx('ivo_papel'),grande=True,falas=[('i_metros',a)],seed=31,emo=0,vida=.8,lip=1.35,pose=1.0,blinks=[b+dur('m_cupons')+.06],
-  keys=dict(gx=[[0,0],[b,0],[b+.1,9],[b+.8,9],[b+.92,0],[d,0]],gy=[[0,-15],[.12,-15],[.24,0],[d,0]],pitch=[[0,7],[.12,7],[.32,-2],[a+1.0,-3],[b,0],[d,1]],brow=[[0,8],[a,-12],[a+dur('i_metros'),-12],[b+.1,10],[b+.9,2],[d,0]],lid=[[0,.2],[a,-.25],[b,-.2],[b+.8,.1],[d,.25]],yaw=[[0,2],[a,0],[a+.35,-4],[a+.7,4],[a+1.05,-2],[b,0],[d,0]],aaa=[[0,0],[a,0],[a+.12,10],[a+dur('i_metros')-.1,10],[b,0]]))],
+ [dict(image='out/img/ivo_papel.png',caixa=cx('ivo_papel'),grande=True,falas=[('i_metros',a)],seed=31,emo=0,vida=.8,lip=1.65,fechar=46,pose=1.0,blinks=[b+dur('m_cupons')+.06],
+  keys=dict(gx=[[0,0],[b,0],[b+.1,9],[b+.8,9],[b+.92,0],[d,0]],gy=[[0,-15],[.12,-15],[.24,0],[d,0]],pitch=[[0,7],[.12,7],[.32,-2],[a+1.0,-3],[b,0],[d,1]],brow=[[0,8],[a,-12],[a+dur('i_metros'),-12],[b+.1,10],[b+.9,2],[d,0]],lid=[[0,.2],[a,-.25],[b,-.2],[b+.8,.1],[d,.25]],yaw=[[0,2],[a,0],[a+.35,-4],[a+.7,4],[a+1.05,-2],[b,0],[d,0]]))],
  img='ivo_papel',seed=32,colagens=[dict(arq='out/tex/folha.npy',quad=[[120,425],[470,425],[470,655],[120,655]],modo='tinta',blur=0,forca=.88)],
  cam=dict(zoom=[[0,1.66],[a,1.68],[a+.14,1.8],[b-.1,1.74],[b+.85,1.04],[d,1.02]],x=[[0,2],[d,0]],y=[[0,-168],[b-.1,-176],[b+.85,0],[d,0]],px=[[0,-10],[d,10]],mao=1.2),trancos=[[a+.02,.5]],
  gestos=[dict(c=[290,545],r=[215,125],duro=2,y=[[0,5],[a,0],[a+.15,-7],[a+.4,3],[a+.7,-6],[a+1.0,3],[b,0],[d,9]],giro=[[0,0],[a,0],[a+.2,1.7],[a+.5,-1.5],[a+.8,1.5],[a+1.1,-1],[b,0],[d,0]])],luz=dict(amb=1.0,pisca=.06),nevoa=.05,poeira=.8,vida=1.5)
@@ -174,12 +175,12 @@ passo=[dict(c=[x+4,y+l*2.2],r=[l*1.0,l*3.4],x=[[.12+.1*k,0],[.34+.1*k,l*.13],[2.
 plano('p21_fila',2.32,[('z_licenca',1.26)],
  [dict(name='p21_fila_ivo',image='out/img/fila.png',caixa=[253.5,371,34],grande=True,escala=1.9,seed=66,vida=.1,blinks=[.78],
    keys=dict(gx=[[0,0],[1.38,0],[1.46,-15],[1.92,-15],[2.0,0],[2.32,0]],lid=[[0,.05],[1.4,.05],[1.6,.2],[2.32,.22]],brow=[[0,0],[1.9,0],[2.1,-7],[2.32,-7]]))],
- img='fila',seed=36,cam=dict(zoom=[[0,1.05],[.55,1.08],[2.32,1.62]],x=[[0,6],[.55,4],[2.32,-55]],y=[[0,-20],[.55,-30],[2.32,-232]],px=[[0,8],[2.32,-8]],mao=.6),gestos=passo,luz=dict(amb=1.0,pisca=.04),nevoa=.12,nevoa_cor=[.8,.85,.7],poeira=.9,vida=.3,sons=[('pes',0),('radio_volta',.5)])
+ img='fila',seed=36,cam=dict(zoom=[[0,1.05],[.55,1.08],[2.32,1.62]],x=[[0,6],[.55,4],[2.32,-55]],y=[[0,-20],[.55,-30],[2.32,-232]],px=[[0,8],[2.32,-8]],mao=.6),gestos=passo,luz=dict(amb=1.0,pisca=.04,fachos=[dict(caminho=[[0,465,704],[.55,466,707],[2.32,524,912]],raio=[[0,110],[.55,110],[2.32,190]],treme=0,anel=0,forca=[[0,0],[1.1,0],[1.8,.55],[2.32,.7]],cor=[1.0,.88,.7])]),nevoa=.12,nevoa_cor=[.8,.85,.7],poeira=.9,vida=.3,sons=[('pes',0),('radio_volta',.5)])
 
 # 22. etiqueta de fila
 a=.24; b=a+1.38+.92; e=b+dur('i_to')+.42; d=e+.48
 plano('p22_dois',d,[('z_fila',a),('i_to',b),('m_proximo',e)],
- [dict(name='p22_dois_ivo',image='out/img/dois.png',caixa=cx('dois_ivo'),escala=2.0,falas=[('i_to',b)],seed=37,emo=4,vida=.45,lip=1.1,pose=.6,blinks=[a+.5,b-.42],
+ [dict(name='p22_dois_ivo',image='out/img/dois.png',caixa=cx('dois_ivo'),escala=2.0,falas=[('i_to',b)],seed=37,emo=4,vida=.45,lip=1.35,pose=.6,blinks=[a+.5,b-.42],
   keys=dict(gx=[[0,0],[a+.9,0],[a+1.02,16],[b-.42,16],[b-.3,0],[d,0]],yaw=[[0,0],[a+.95,0],[a+1.3,-6],[b-.5,-6],[b-.2,0],[d,0]],lid=[[0,.12],[b,.3],[e,.3],[e+.12,-.1],[d,-.1]],brow=[[0,0],[a+1.05,8],[b-.35,0],[b,-6],[e,-4],[e+.15,9],[d,9]],pitch=[[0,0],[b,0],[b+.25,5],[e,5],[e+.2,-1],[d,-1]])),
   dict(name='p22_dois_z',image='out/img/dois.png',caixa=cx('dois_z'),escala=2.0,falas=[('z_fila',a)],seed=38,emo=3,vida=.6,lip=1.2,pose=.8,blinks=[1.5,d-.5],
   keys=dict(gx=[[0,-15],[b+.25,-15],[b+.4,0],[d,0]],yaw=[[0,9],[a,10],[b+.15,10],[b+.5,2],[d,2]],pitch=[[0,0],[a,3],[b+.2,2],[b+.42,8],[b+.7,0],[d,0]],roll=[[0,-3],[a,-5],[b+.15,-5],[b+.5,0],[d,0]],brow=[[0,10],[a,14],[b+.25,12],[b+.5,4],[d,4]],smile=[[0,.15],[b+.25,.1],[b+.5,.6],[d,.6]]))],
@@ -189,7 +190,7 @@ plano('p22_dois',d,[('z_fila',a),('i_to',b),('m_proximo',e)],
 # 23. a esperança
 a=.44; d=a+dur('i_curativo')+.08
 plano('p23_curativo',d,[('i_curativo',a)],
- [dict(image='out/img/ivo_fim.png',caixa=cx('ivo_fim'),falas=[('i_curativo',a)],seed=40,emo=5,vida=.7,lip=1.1,pose=.8,blinks=[.2],
+ [dict(image='out/img/ivo_fim.png',caixa=cx('ivo_fim'),falas=[('i_curativo',a)],seed=40,emo=5,vida=.7,lip=1.35,pose=.8,blinks=[.2],
   keys=dict(lid=[[0,.1],[a,.12],[d,0]],brow=[[0,6],[a+.2,12],[d,18]],pitch=[[0,2],[a,3],[a+.6,-1],[d,-1]],roll=[[0,0],[a+.5,-3],[d,-3]]))],
  img='ivo_fim',seed=41,colagens=[dict(arq='out/tex/etiqueta.npy',quad=[[431,702],[507,655],[562,749],[488,797]],modo='tinta',blur=.8,forca=.85)],cam=dict(zoom=[[0,1.03],[d,1.09]],x=12,y=[[0,0],[d,10]],px=[[0,7],[d,-7]],mao=.7),
  gestos=[dict(c=[x,y],r=[l,l*1.8],giro=[[0,-g],[1.0,g],[2.0,-g*.5]],eixo=[0,l*2.4]) for x,y,l,g in ((76,388,32,1.7),(470,378,26,-1.6),(514,388,32,1.4))],luz=dict(amb=1.0,pisca=.04),nevoa=.05,poeira=.7,vida=1.2)

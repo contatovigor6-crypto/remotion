@@ -278,7 +278,7 @@ def filmar(j, previa):
             fx = curva([[k[0], k[1]] for k in f["caminho"]], t) + f.get("treme", 1) * onda(t, sd + 31, (0.9, 2.3, 4.1), (7, 4, 1.5))
             fy = curva([[k[0], k[2]] for k in f["caminho"]], t) + f.get("treme", 1) * onda(t, sd + 32, (0.8, 2.1, 4.4), (7, 4, 1.5))
             r = np.sqrt((gx - fx) ** 2 + (gy - fy) ** 2) / curva(f.get("raio"), t, 330)
-            perfil = np.exp(-(r**2) * 1.5) + 0.34 * np.exp(-((r / 1.9) ** 2)) + 0.1 * np.exp(-((r - 1.02) ** 2) / 0.006)
+            perfil = np.exp(-(r**2) * 1.5) + 0.34 * np.exp(-((r / 1.9) ** 2)) + f.get("anel", 0.1) * np.exp(-((r - 1.02) ** 2) / 0.006)
             lado = np.dstack([(fx - gx) / 900, (fy - gy) / 900, np.full_like(gx, 0.9)])
             lado /= np.linalg.norm(lado, axis=2, keepdims=True)
             som = 0.45 + 0.75 * np.clip((rl * lado).sum(2), 0, 1)

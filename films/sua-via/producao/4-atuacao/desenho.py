@@ -3,7 +3,7 @@ import json,os,numpy as np,openvino as ov,torch
 import torch.nn.functional as F
 class Desenho:
     def __init__(s,nt=4,int8=False):  # os.path decide: versão rápida validada, se existir
-        torch.set_num_threads(nt); c=ov.Core(); cfg={'INFERENCE_NUM_THREADS':str(nt),'PERFORMANCE_HINT':'LATENCY'}
+        torch.set_num_threads(nt); c=ov.Core(); cfg={'INFERENCE_NUM_THREADS':str(nt),'PERFORMANCE_HINT':'LATENCY','ENABLE_CPU_PINNING':'NO'}
         s.map=json.load(open('motor/mapa.json')); suf='_int8.xml' if int8 else '.onnx'
         rap=not int8 and not os.environ.get('CHEIO'); vB,vD='motor/warp_B_v5.xml','motor/decoder_v5.xml'
         s.m={k:c.compile_model(vB if k=='B' and rap and os.path.exists(vB) else f'motor/warp_{k}'+(suf if k!='A' else '.onnx'),'CPU',cfg) for k in 'ABC'}

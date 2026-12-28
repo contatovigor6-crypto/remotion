@@ -19,6 +19,7 @@ import onnxruntime as ort
 import soundfile as sf
 from scipy.signal import resample_poly
 
+import visemas
 from desenho import Desenho
 
 PESOS = "../models/ditto/ditto_onnx/"
@@ -217,6 +218,7 @@ class Ator:
             n = mv["n"]
         else:
             mv, n = None, round(j["dur"] * FPS)
+        vis = visemas.curvas(j["labios"], n, json.load(open("tomadas.json"))) if j.get("labios") else None
         k, sd = j.get("keys", {}), j.get("seed", 1)
         c = {q: curva(k.get(q), n, q in ("gx", "gy")) for q in ("pitch", "yaw", "roll", "gx", "gy", "lid", "brow", "smile", "aaa", "eee", "woo", "tx", "ty", "zoom")}
         vida = j.get("vida", 1.0)
@@ -235,7 +237,7 @@ class Ator:
         for i in range(n):
             e, tt, ang = exp.copy(), t.copy(), {q: pose[q] + c[q][i] for q in pose}
             if mv:
-                e[BOCA] += ((mv["exp"][i] - mv["exp"][ref].mean(0)) * gl)[BOCA]
+                e[BOCA] += ((mv["exp"][i] - mv["exp"][ref].mean(0)) * gl)[BOCA] * (1 if vis is None else j.get("solto", 0.5) * (1 - 0.9 * vis[i, 3]))
                 for q in pose:
                     ang[q] += (mv[q][i] - mv[q][ref].mean()) * gp
                 tt = tt + (mv["t"][i] - mv["t"][ref].mean(0)) * gp * 0.6
@@ -256,6 +258,12 @@ class Ator:
             q = c["smile"][i]
             e[[20, 14, 13, 16, 3, 7], 1] -= q * np.array([0.01, 0.02, 0.00275, 0.00275, 0.0035, 0.0035])
             e[17] += q * np.array([0, 0.0065, 0.003])
+            if vis is not None:  # o que o texto pede dos lábios: vogal abre, m/p/b fecha, o/u arredonda
+                abre, bico, estica, fecha = vis[i]
+                e[19, 1] += (abre * (1 - fecha) * j.get("lip", 1.0) - fecha * j.get("fechar", 4)) * 0.001
+                e[14, 1] += (bico - estica) * 0.001
+                e[[3, 7], 1] -= bico * 0.0005
+                e[20] -= estica * np.array([0, 0.001, 0.001])
             e[19, 1] += c["aaa"][i] * 0.001
             e[20] -= c["eee"][i] * np.array([0, 0.001, 0.001])
             e[14, 1] += (c["woo"][i] - c["eee"][i]) * 0.001
