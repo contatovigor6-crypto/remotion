@@ -81,7 +81,7 @@ def preparar(caminho):
 class Rosto:
     """cola o rosto animado na textura, devolvendo a ele o detalhe fino da imagem ampliada"""
 
-    def __init__(self, j, tex, rgb):
+    def __init__(self, j, tex, rgb, pessoa):
         d = "out/rosto/" + j["rosto"]
         self.q = np.load(d + "/frames.npy", mmap_mode="r")
         m = np.load(d + "/meta.npz")
@@ -107,6 +107,11 @@ class Rosto:
         self.cinza = cv2.cvtColor(self.rec, cv2.COLOR_RGB2GRAY)
         self.grade = np.stack(np.meshgrid(np.arange(512, dtype=np.float32), np.arange(512, dtype=np.float32)), -1)
         self.reg = np.stack(np.meshgrid(np.arange(self.t[0], dtype=np.float32), np.arange(self.t[1], dtype=np.float32)), -1)
+        # contorno da pessoa no recorte do rosto: fora dele o fundo é alisado, para o grão da imagem de origem não formar um halo
+        self.limpa = j.get("limpa", "tam" not in m or tuple(m["tam"]) == (rgb.shape[1], rgb.shape[0]))
+        p = cv2.resize(pessoa, (TW, TH), interpolation=cv2.INTER_LINEAR)[self.y0 : self.y1, self.x0 : self.x1]
+        p = cv2.warpAffine(p, self.M, (512, 512), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+        self.contorno = cv2.GaussianBlur(cv2.dilate(p, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))), (0, 0), 1.3).clip(0, 1)
 
     def colar(self, tex, t):
         x = (t + self.ini) * self.fps
@@ -122,6 +127,11 @@ class Rosto:
         g = up(fl) @ self.M[:, :2].T.astype(np.float32)
         det = cv2.remap(self.detalhe, self.reg + g, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         novo += det * up(conf)[..., None]
+        if self.limpa:
+            c = up(cv2.remap(self.contorno, self.grade + fl, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE))[..., None]
+            k = (0, 0)
+            liso = cv2.GaussianBlur(novo * (1 - c), k, 5) / (cv2.GaussianBlur(1 - c, k, 5)[..., None] + 1e-3)
+            novo = novo * c + liso * (1 - c)
         reg = tex[self.y0 : self.y1, self.x0 : self.x1]
         reg[:] = (reg * (1 - self.masc) + novo * self.masc).clip(0, 255).astype(np.uint8)
 
@@ -192,7 +202,7 @@ def filmar(j, previa):
     rostos = [Colagem(c, P["rgb"].shape) for c in j.get("colagens", [])]
     limpa = base.copy()
     for r in j.get("rostos", []):
-        rostos.append(Rosto(r, base, P["rgb"]))
+        rostos.append(Rosto(r, base, P["rgb"], pessoa))
     cam, luz, sd = j.get("cam", {}), j.get("luz", {}), j.get("seed", 1)
     hw, hh = W // 2, H // 2
     gx, gy = np.meshgrid(np.arange(hw, dtype=np.float32) * 2 + 0.5, np.arange(hh, dtype=np.float32) * 2 + 0.5)

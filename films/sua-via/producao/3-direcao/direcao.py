@@ -93,7 +93,7 @@ plano('p09_parcela',d,[('m_parcela',a),('m_juros',b)],
  img='marlene_close',seed=18,colagens=CR_CLOSE,cam=dict(zoom=[[0,1.06],[d,1.2]],px=[[0,8],[d,-8]],mao=.6),trancos=[[d-.1,1.5]],luz=dict(amb=[[0,1.0],[d-.1,1.0],[d-.06,.55],[d,.9]],pisca=.04),nevoa=.04,poeira=.6,sons=[('processa',.14),('processa_fim',a-.1),('pancada',d-.1,.8)])
 
 # 10. mais duas: a última mata a lâmpada
-plano('p10_porta',1.0,[],img='porta',seed=19,cam=dict(zoom=[[0,1.12],[1.0,1.18]],px=[[0,-8],[1.0,8]],mao=1.8),trancos=[[.16,1.6],[.58,2.4]],
+plano('p10_porta',1.0,[],img='porta',seed=19,cam=dict(zoom=[[0,1.15],[1.0,1.21]],x=[[0,-22],[1.0,-22]],px=[[0,-8],[1.0,8]],mao=1.6),trancos=[[.16,1.6],[.58,2.4]],
  luz=dict(amb=[[0,.9],[.16,1.1],[.24,.5],[.36,.9],[.58,.85],[.62,.12],[1.0,.1]],  # a rua continua acesa por baixo da porta
   fachos=[dict(caminho=[[0,x,1430]],raio=230,treme=0,anel=0,forca=[[0,0],[.58,.1],[.64,.8],[1.0,.72]],cor=[1.0,.84,.6]) for x in (90,390,690,990)],laterais=[dict(dir=[0,.5,.6],cor=[1.0,.62,.25],forca=[[0,.3],[.58,.3],[.66,.7],[1.0,.6]])]),
  gestos=[dict(c=[288,470],r=[262,250],duro=2.2,esc=[[0,1.0],[.16,1],[.2,1.045],[.27,.992],[.36,1],[.58,1],[.62,1.075],[.7,.988],[.8,1.012],[.9,1.0]]),
