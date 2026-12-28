@@ -1,0 +1,29 @@
+node_modules
+out
+__pycache__
+
+# pasta de trabalho da produção: modelos, ambientes Python e mídia intermediária
+oficina
+
+# mídia gerada ou licenciada: não vai para o repositório
+public/planos
+public/som
+*.wav
+*.mp3
+*.mp4
+*.mov
+
+# pesos de modelos e matrizes
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.pkl
+*.npy
+*.npz
+
+# registros e segredos
+*.log
+.env
+.env.*

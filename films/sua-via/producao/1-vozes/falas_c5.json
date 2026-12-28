@@ -1,0 +1,26 @@
+{
+ "vozes": {
+  "mar": {
+   "wav": "out/voz/mar_a1.wav",
+   "texto": "CPF na nota, senhor? Acabou, sim. Mas o sistema voltou.",
+   "fim": 5.6
+  },
+  "ivo": {
+   "wav": "out/voz/ivo_r61.wav",
+   "texto": "Que ótimo. Latim.\n\nMoça, não existe mais dinheiro. Eu só quero um curativo."
+  }
+ },
+ "falas": [
+  {
+   "name": "q1_precisa",
+   "voz": "ivo",
+   "text": "Não precisa.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Educado por reflexo, derrotado, responde baixinho com cortesia automática, voz caindo no final. Atuação natural de cinema.",
+   "seeds": [
+    1,
+    2
+   ],
+   "max": 40
+  }
+ ]
+}

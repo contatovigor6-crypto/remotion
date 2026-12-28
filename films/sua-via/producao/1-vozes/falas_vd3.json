@@ -1,0 +1,37 @@
+[
+ {
+  "name": "ivo_r61",
+  "seed": 61,
+  "text": "Que ótimo. Latim.\n\nMoça, não existe mais dinheiro. Eu só quero um curativo.",
+  "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Seco, sarcástico, sem paciência. Atuação natural de cinema.",
+  "max": 95
+ },
+ {
+  "name": "ivo_r62",
+  "seed": 62,
+  "text": "Que ótimo. Latim.\n\nMoça, não existe mais dinheiro. Eu só quero um curativo.",
+  "instruct": "Narrador brasileiro, homem, 50 anos, voz de baixo profundo, rouca de cigarro, fala arrastada e irônica de boteco paulistano. Português brasileiro. Atuação natural de cinema, íntima, sem projetar a voz.",
+  "max": 95
+ },
+ {
+  "name": "ivo_r63",
+  "seed": 63,
+  "text": "Que ótimo. Latim.\n\nMoça, não existe mais dinheiro. Eu só quero um curativo.",
+  "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Seco, sarcástico, sem paciência. Atuação natural de cinema.",
+  "max": 95
+ },
+ {
+  "name": "ivo_r64",
+  "seed": 64,
+  "text": "Que ótimo. Latim.\n\nMoça, não existe mais dinheiro. Eu só quero um curativo.",
+  "instruct": "Narrador brasileiro, homem, 50 anos, voz de baixo profundo, rouca de cigarro, fala arrastada e irônica de boteco paulistano. Português brasileiro. Atuação natural de cinema, íntima, sem projetar a voz.",
+  "max": 95
+ },
+ {
+  "name": "ivo_r65",
+  "seed": 65,
+  "text": "Que ótimo. Latim.\n\nMoça, não existe mais dinheiro. Eu só quero um curativo.",
+  "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Seco, sarcástico, sem paciência. Atuação natural de cinema.",
+  "max": 95
+ }
+]

@@ -1,0 +1,316 @@
+[
+ {
+  "name": "horda_entra",
+  "seed": 26,
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "refs": [
+   {
+    "path": "out/img/farmacia_p1.png",
+    "max": 384
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Interior of the dark abandoned pharmacy from image 1 at night, camera at chest height beside the counter, looking at the corrugated metal roll-up shutter, which has just been torn off its rail and hangs bent to one side. A dense crowd of about ten undead townspeople bursts through the opening straight towards the camera: ash-grey cracked skin, dark hollow eyes, pale milky irises, mouths open, arms stretched forward, soaked ordinary Brazilian clothes (a mechanic, a schoolteacher, a cook, a man in a cheap suit), no blood, no wounds. They are strongly backlit by the warm amber street lamp outside, with rain and glowing haze streaming in around them, long shadows on the wet tiles, a little cold teal fluorescent light on the nearest faces. Motion blur on the hands. Anamorphic lens, shallow depth of field, fine film grain, terrifying, dead serious horror movie. No text, no letters, no logos."
+ },
+ {
+  "name": "rua",
+  "refs": [],
+  "prompt": "Live-action film still, vertical frame. A narrow street in a small Brazilian town at night in heavy rain, amber sodium street lamps, wet asphalt with reflections, closed shop fronts without signs, power lines. A crowd of about twenty undead townspeople with ash-grey cracked skin, dark hollow eyes and pale milky irises, in soaked ordinary clothes, no blood fills the street, seen from the front at eye level from a few metres away: a postman, a bride, a footballer, a man in a suit, a grandmother with a shopping bag, a cook. They all stand still with slack faces and have just turned their heads straight to the camera. Backlit rain, deep readable shadows. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 16,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "fila",
+  "refs": [
+   {
+    "path": "out/img/ivo_m1.png",
+    "crop": [
+     0,
+     0,
+     1,
+     0.75
+    ],
+    "max": 512
+   },
+   {
+    "path": "out/img/marlene_m1.png",
+    "crop": [
+     0.05,
+     0,
+     0.95,
+     0.8
+    ],
+    "max": 512
+   },
+   {
+    "path": "out/img/farmacia_p1.png",
+    "max": 384
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Wide shot from high up near the ceiling inside the dark abandoned pharmacy from image 3 at night, looking down the shop. About twelve undead townspeople with ash-grey skin in soaked ordinary clothes stand in one perfectly straight, patient, orderly queue that leads to the white counter, each holding a small blank paper ticket. Second in the queue stands the man in the mustard-yellow raincoat from image 1. Behind the counter stands the woman in the teal tunic from image 2, smiling politely. The torn metal shutter behind lets in warm amber street light, rain and haze. White continuous printer paper covers the floor. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 22,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "ivo_escuro",
+  "refs": [
+   {
+    "path": "out/img/ivo_m1.png",
+    "crop": [
+     0,
+     0,
+     1,
+     0.75
+    ],
+    "max": 512
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Tight close-up of the man from image 1: same face, same crooked nose, same greying moustache, same mustard-yellow waxed raincoat over the charcoal knit sweater, wet from the rain. His face fills the frame from the forehead to the collar, facing the camera, head level, in a pitch-dark abandoned shop at night. The only light is his own flashlight held low out of frame, throwing hard cold-white light up onto his face from below, plus a thin amber rim on one ear and jaw. Everything behind him is black with a faint hint of shelves. Rain drops on his skin and moustache. Tense and alert, jaw tight, closed lips, eyes looking straight ahead. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 13,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "marlene_close",
+  "refs": [
+   {
+    "path": "out/img/marlene_m1.png",
+    "crop": [
+     0.05,
+     0,
+     0.95,
+     0.8
+    ],
+    "max": 512
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Tight close-up of the undead woman from image 1: same face, same ash-grey skin with fine dry cracks like old porcelain, same silver hair in a tight bun, same coral lipstick, same teal pharmacy tunic with white piping and blank white badge. Deep dark hollows around her eyes and pale milky-white irises. No glasses on her face; a single pair of reading glasses hangs from the beaded chain on her chest. Her face fills the frame from the hair bun to the collar, facing the camera, head level, eyes looking straight ahead. Cold fluorescent light from above, a faint green monitor glow from below right, dark dusty shelves far out of focus behind her. A small fixed polite customer-service smile with closed lips, unblinking. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 14,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "ivo_balcao",
+  "refs": [
+   {
+    "path": "out/img/ivo_m1.png",
+    "crop": [
+     0,
+     0,
+     1,
+     0.75
+    ],
+    "max": 512
+   },
+   {
+    "path": "out/img/farmacia_p1.png",
+    "max": 384
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Medium close-up from the chest up of the man from image 1: same face, same crooked nose, same greying moustache, same mustard-yellow waxed raincoat over the charcoal knit sweater, wet from the rain. He stands in the dark abandoned pharmacy from image 2 at night. Head level, face turned very slightly to the right, eyes looking just past the camera on the right. Cold teal fluorescent light from above on his face, warm amber rim light on his left side from the half-open metal shutter far behind him, everything behind him out of focus. Exhausted disbelief, completely deadpan, closed lips. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 12,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "ivo_braco",
+  "refs": [
+   {
+    "path": "out/img/ivo_m1.png",
+    "crop": [
+     0,
+     0,
+     1,
+     0.75
+    ],
+    "max": 512
+   },
+   {
+    "path": "out/img/farmacia_p1.png",
+    "max": 384
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Medium shot from the waist up of the man from image 1: same face, same crooked nose, same greying moustache, same mustard-yellow waxed raincoat over the charcoal knit sweater, wet from the rain. He stands in the dark abandoned pharmacy from image 2 at night and holds up his left forearm in front of his chest to show it: the sleeve is pushed up and the forearm is wrapped in a red-and-white checked kitchen towel tied in a knot. Head level, face turned very slightly to the right, eyes looking just past the camera on the right, tired and offended, closed lips. Cold teal fluorescent light from above, warm amber rim light on his left side, background out of focus. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 17,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "marlene_mic",
+  "refs": [
+   {
+    "path": "out/img/marlene_m1.png",
+    "crop": [
+     0.05,
+     0,
+     0.95,
+     0.8
+    ],
+    "max": 512
+   },
+   {
+    "path": "out/img/farmacia_p1.png",
+    "max": 384
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Medium close-up from the chest up of the undead woman from image 1: same face, same ash-grey skin with fine dry cracks like old porcelain, same silver hair in a tight bun, same coral lipstick, same teal pharmacy tunic with white piping and blank white badge. Deep dark hollows around her eyes and pale milky-white irises. No glasses on her face; a single pair of reading glasses hangs from the beaded chain on her chest. She stands behind the counter of the dark abandoned pharmacy from image 2 at night and holds an old grey hand-held public-address microphone with a coiled cable just below her chin, so her whole mouth stays visible. Head level, facing the camera, eyes looking straight ahead, bright professional smile with closed lips. A cold fluorescent tube above her, dusty shelves out of focus behind her. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 18,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "porta",
+  "refs": [
+   {
+    "path": "out/img/farmacia_p1.png",
+    "max": 384
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Interior of the dark abandoned pharmacy from image 1 at night, camera at waist height looking straight at the closed corrugated metal roll-up shutter that fills the frame. The shutter stops at knee height above the wet grey tiles; through the gap at the bottom warm amber street light, rain and drifting haze pour in, with the backlit legs and shoes of a crowd standing right outside and several ash-grey hands gripping the lower edge of the metal. The slats are dented inwards. Shafts of amber light through the bent slats. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 15,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "dois",
+  "refs": [
+   {
+    "path": "out/img/ivo_m1.png",
+    "crop": [
+     0,
+     0,
+     1,
+     0.75
+    ],
+    "max": 512
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Medium two-shot from the chest up. On the left, in front, the man from image 1: same face, same crooked nose, same greying moustache, same mustard-yellow waxed raincoat over the charcoal knit sweater, wet from the rain, standing in a queue and facing the camera, stiff, staring straight ahead, closed lips. Right behind his shoulder on the right stands a polite undead old man facing the camera: thin, ash-grey cracked skin, dark hollow eyes, pale milky irises, wispy white hair combed neatly, beige knitted cardigan buttoned up, holding a small blank paper queue ticket in front of his chest, closed lips, friendly curious expression. Both faces fully visible, same size, not overlapping. Behind them more grey undead townspeople wait in line out of focus in a dark pharmacy at night. Cold teal fluorescent light from above, warm amber light from behind. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 20,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "marlene_fila",
+  "refs": [
+   {
+    "path": "out/img/marlene_m1.png",
+    "crop": [
+     0.05,
+     0,
+     0.95,
+     0.8
+    ],
+    "max": 512
+   },
+   {
+    "path": "out/img/farmacia_p1.png",
+    "max": 384
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Medium shot of the undead woman from image 1: same face, same ash-grey skin with fine dry cracks like old porcelain, same silver hair in a tight bun, same coral lipstick, same teal pharmacy tunic with white piping and blank white badge. Deep dark hollows around her eyes and pale milky-white irises. No glasses on her face; a single pair of reading glasses hangs from the beaded chain on her chest. She stands behind the white counter of the dark abandoned pharmacy from image 2 at night and calmly raises one index finger next to her shoulder, like a teacher asking for order. Head level, facing the camera, eyes looking straight ahead, small polite smile with closed lips. In the dark foreground, large and out of focus, the backs of the heads and shoulders of several undead people frame her on both sides. Cold fluorescent light from above, warm amber light on the backs of the crowd. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 21,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "ivo_papel",
+  "refs": [
+   {
+    "path": "out/img/ivo_m1.png",
+    "crop": [
+     0,
+     0,
+     1,
+     0.75
+    ],
+    "max": 512
+   },
+   {
+    "path": "out/img/farmacia_p1.png",
+    "max": 384
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Medium shot of the man from image 1: same face, same crooked nose, same greying moustache, same mustard-yellow waxed raincoat over the charcoal knit sweater, wet from the rain. He stands in the dark abandoned pharmacy from image 2 at night, buried up to the chest in a huge pile of endless white continuous printer paper with perforated edges, loops of paper over his shoulders and one strip across his head. Both hands hold up a long strip of the paper. Head level, facing the camera, eyes looking straight ahead, appalled and completely deadpan, closed lips. Cold teal fluorescent light from above, warm amber rim light on his left side. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 19,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "impressora",
+  "refs": [
+   {
+    "path": "out/img/farmacia_p1.png",
+    "max": 384
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Close-up, straight-on, of an old beige dot-matrix printer from the 1990s standing on a white laminate counter in the dark abandoned pharmacy from image 1 at night. A wide strip of blank white continuous paper with perforated edges comes straight up out of the printer slot, tall and flat towards the camera, filling the upper half of the frame. A small green light on the printer. Dust on the plastic. Cold fluorescent light from above, warm amber light in the blurred background. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 24,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "ivo_fim",
+  "refs": [
+   {
+    "path": "out/img/ivo_m1.png",
+    "crop": [
+     0,
+     0,
+     1,
+     0.75
+    ],
+    "max": 512
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Tight close-up of the man from image 1: same face, same crooked nose, same greying moustache, same mustard-yellow waxed raincoat over the charcoal knit sweater, wet from the rain. His face fills the frame from the forehead to the collar, facing the camera, head level, eyes looking straight ahead, closed lips, all hope gone, deadpan. A curl of white printer paper rests on his shoulder. Far behind him, out of focus, a patient queue of grey undead people in a dark pharmacy at night. Cold teal fluorescent light from above, warm amber rim light on his left side. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 23,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "teclado",
+  "refs": [
+   {
+    "path": "out/img/farmacia_p1.png",
+    "max": 384
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Close-up from above at an angle of an old yellowed beige computer keyboard with blank keys on a dusty white counter at night. One ash-grey, wrinkled, cracked hand with a neat coral-painted nail hovers over it, the index finger pointing down just above a single key, the other fingers curled. The cuff of a teal short-sleeved uniform is out of frame. Faint green glow from a monitor, cold fluorescent light from above. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 25,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "marlene_balcao",
+  "refs": [
+   {
+    "path": "out/img/marlene_m1.png",
+    "crop": [
+     0.05,
+     0,
+     0.95,
+     0.8
+    ],
+    "max": 512
+   },
+   {
+    "path": "out/img/farmacia_p1.png",
+    "max": 384
+   }
+  ],
+  "prompt": "Live-action film still, vertical frame. Medium shot from the waist up of the undead woman from image 1: same face, same ash-grey skin with fine dry cracks like old porcelain, same silver hair in a tight bun, same coral lipstick, same teal pharmacy tunic with white piping and blank white badge. Deep dark hollows around her eyes and pale milky-white irises. No glasses on her face; a single pair of reading glasses hangs from the beaded chain on her chest. She stands perfectly upright behind the long white counter of the dark abandoned pharmacy from image 2 at night, hands folded on the counter, an old small CRT monitor glowing faint green at the right edge. Head level, face turned very slightly to the left, eyes looking just past the camera on the left. A cold fluorescent tube right above her, dusty shelves out of focus behind her. A small fixed polite customer-service smile with closed lips. Shot on 35mm film with a fast lens, photographic realism, real skin texture, fine film grain, cold teal fluorescent light against one warm amber street-light source, deep readable shadows, thin haze. No lettering or logos anywhere.",
+  "seed": 11,
+  "w": 576,
+  "h": 1024
+ },
+ {
+  "name": "horda_perto",
+  "seed": 26,
+  "refs": [],
+  "prompt": "Live-action film still, vertical frame, extreme close shot. Three undead men press forward straight into the lens at night inside a dark pharmacy, their faces almost filling the frame: the one in the middle is a middle-aged mechanic with ash-grey cracked skin, dark hollow eyes, pale milky irises, mouth wide open in a furious scream, one grey hand reaching out towards the camera with blurred fingers in the foreground; behind his shoulders two more screaming grey faces, a schoolteacher with wet hair and a bald cook. Soaked ordinary work clothes, no blood, no wounds. Strong warm amber backlight with rain and glowing haze behind them, cold teal fluorescent light on the skin. Motion blur, wide anamorphic lens very close to the subject, shallow depth of field, fine film grain, terrifying, dead serious horror movie. No text, no letters, no logos."
+ }
+]

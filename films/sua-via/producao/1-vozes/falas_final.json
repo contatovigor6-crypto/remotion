@@ -1,0 +1,305 @@
+{
+ "vozes": {
+  "ivo": {
+   "wav": "out/voz/ivo_r61.wav",
+   "texto": "Que ótimo. Latim.\n\nMoça, não existe mais dinheiro. Eu só quero um curativo."
+  },
+  "mar": {
+   "wav": "out/voz/mar_v51.wav",
+   "texto": "CPF na nota, senhor?\n\nAcabou, sim. Mas o sistema voltou.",
+   "fim": 5.3
+  }
+ },
+ "falas": [
+  {
+   "name": "k1_mundo",
+   "voz": "ivo",
+   "text": "Moça... O mundo acabou.\n\nEu tô sangrando. Eu só quero um curatchivo.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Exausto e incrédulo. Explica o óbvio devagar, como quem já perdeu a paciência; depois, quase implorando. Atuação natural de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 110
+  },
+  {
+   "name": "k2_dinheiro",
+   "voz": "ivo",
+   "text": "Moça... não existe mais djinheiro.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Fala baixo, articulando cada palavra, no limite da paciência. Atuação natural de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 60
+  },
+  {
+   "name": "k3_otimo",
+   "voz": "ivo",
+   "text": "Que ótchimo... Latchim.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Resmunga sozinho no escuro, seco e sarcástico, quase sussurrando. Atuação natural de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 60
+  },
+  {
+   "name": "k4_anota",
+   "voz": "ivo",
+   "text": "Tá! Tá bom. Anota.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Desesperado, cede de uma vez, rápido, entre os dentes. Atuação natural de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 55
+  },
+  {
+   "name": "k5_metros",
+   "voz": "ivo",
+   "text": "Quantos metros tem isso?!",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Indignado, gritando por cima de um barulho muito alto. Atuação natural de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 55
+  },
+  {
+   "name": "k6_to",
+   "voz": "ivo",
+   "text": "Tô.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Derrotado, seco, uma sílaba só. Atuação natural de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 25
+  },
+  {
+   "name": "k7_curativo",
+   "voz": "ivo",
+   "text": "E o meu curatchivo?",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Derrotado, baixinho, já sabendo a resposta. Atuação natural de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 45
+  },
+  {
+   "name": "k8_baixo",
+   "voz": "ivo",
+   "text": "Fala baixo! Eles tão lá fora.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Sussurra com urgência, entre os dentes, com medo de ser ouvido. Atuação natural de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 60
+  },
+  {
+   "name": "m1_cadastro",
+   "voz": "mar",
+   "text": "Com cadastro, sai pela metadji do preço.",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Muito educada e calma, tom cantado de atendimento, perguntas com a entonação subindo. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 60
+  },
+  {
+   "name": "m2_parcela",
+   "voz": "mar",
+   "text": "Então parcela.\n\nSem juros.",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Muito educada e calma. Primeiro pensa e oferece a solução; depois, orgulhosa, anuncia a vantagem em voz mais baixa e sorrindo. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 70
+  },
+  {
+   "name": "m3_email",
+   "voz": "mar",
+   "text": "E-mail?\n\nSão os cupons, senhor.",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Muito educada e calma, tom cantado de atendimento, perguntas com a entonação subindo. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 80
+  },
+  {
+   "name": "m4_fila",
+   "voz": "mar",
+   "text": "Fila única, por gentchileza.",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Pede ordem com doçura firme, como professora de crianças, sem levantar a voz. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 60
+  },
+  {
+   "name": "m5_falta",
+   "voz": "mar",
+   "text": "Em falta, senhor.\n\nQuer a sua via?",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Dá a má notícia com pena ensaiada e, em seguida, oferece ajuda sorrindo, com a pergunta subindo no final. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 85
+  },
+  {
+   "name": "m6_caixa",
+   "voz": "mar",
+   "text": "CADASTRO NO CAIXA UM!\n\nPróximo!",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Anuncia bem alto e cantado no microfone da loja, alegre e profissional, esticando a última sílaba. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 80
+  },
+  {
+   "name": "m7_cpf",
+   "voz": "mar",
+   "text": "Cê... pê... éfe...",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Sussurra muito devagar no escuro, só ar, sem timbre, assustadora. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 70
+  },
+  {
+   "name": "k1_mundo",
+   "voz": "ivo",
+   "text": "Moça... O mundo acabou.\n\nEu tô sangrando. Eu só quero um curatchivo.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Exausto e incrédulo. Explica o óbvio devagar, como quem já perdeu a paciência; depois, quase implorando. Atuação natural de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 110
+  },
+  {
+   "name": "k2_dinheiro",
+   "voz": "ivo",
+   "text": "Moça... não existe mais djinheiro.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Fala baixo, articulando cada palavra, no limite da paciência. Atuação natural de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 60
+  },
+  {
+   "name": "k3_otimo",
+   "voz": "ivo",
+   "text": "Que ótchimo... Latchim.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Resmunga sozinho no escuro, seco e sarcástico, quase sussurrando. Atuação natural de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 60
+  },
+  {
+   "name": "k4_anota",
+   "voz": "ivo",
+   "text": "Tá! Tá bom. Anota.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Desesperado, cede de uma vez, rápido, entre os dentes. Atuação natural de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 55
+  },
+  {
+   "name": "k5_metros",
+   "voz": "ivo",
+   "text": "Quantos metros tem isso?!",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Indignado, gritando por cima de um barulho muito alto. Atuação natural de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 55
+  },
+  {
+   "name": "k6_to",
+   "voz": "ivo",
+   "text": "Tô.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Derrotado, seco, uma sílaba só. Atuação natural de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 25
+  },
+  {
+   "name": "k7_curativo",
+   "voz": "ivo",
+   "text": "E o meu curatchivo?",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Derrotado, baixinho, já sabendo a resposta. Atuação natural de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 45
+  },
+  {
+   "name": "m1_cadastro",
+   "voz": "mar",
+   "text": "Com cadastro, sai pela metadji do preço.",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Muito educada e calma, tom cantado de atendimento, perguntas com a entonação subindo. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 60
+  },
+  {
+   "name": "m2_parcela",
+   "voz": "mar",
+   "text": "Então parcela.\n\nSem juros.",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Muito educada e calma. Primeiro pensa e oferece a solução; depois, orgulhosa, anuncia a vantagem em voz mais baixa e sorrindo. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 70
+  },
+  {
+   "name": "m3_email",
+   "voz": "mar",
+   "text": "E-mail?\n\nSão os cupons, senhor.",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Muito educada e calma, tom cantado de atendimento, perguntas com a entonação subindo. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 80
+  },
+  {
+   "name": "m4_fila",
+   "voz": "mar",
+   "text": "Fila única, por gentchileza.",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Pede ordem com doçura firme, como professora de crianças, sem levantar a voz. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 60
+  },
+  {
+   "name": "m5_falta",
+   "voz": "mar",
+   "text": "Em falta, senhor.\n\nQuer a sua via?",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Dá a má notícia com pena ensaiada e, em seguida, oferece ajuda sorrindo, com a pergunta subindo no final. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 85
+  },
+  {
+   "name": "m6_caixa",
+   "voz": "mar",
+   "text": "CADASTRO NO CAIXA UM!\n\nPróximo!",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Anuncia bem alto e cantado no microfone da loja, alegre e profissional, esticando a última sílaba. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 80
+  },
+  {
+   "name": "m7_cpf",
+   "voz": "mar",
+   "text": "Cê... pê... éfe...",
+   "instruct": "Senhora brasileira idosa, 68 anos, voz feminina doce, fina e levemente trêmula pela idade, como uma avó simpática que trabalha há quarenta anos no balcão da farmácia. Sussurra muito devagar no escuro, só ar, sem timbre, assustadora. Sotaque do interior de São Paulo. Atuação realista de cinema.",
+   "seeds": [
+    2
+   ],
+   "max": 70
+  }
+ ]
+}

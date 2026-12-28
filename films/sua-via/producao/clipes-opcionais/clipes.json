@@ -1,0 +1,30 @@
+[
+ {
+  "name": "c_entra",
+  "image": "out/img/horda_entra.png",
+  "seed": 5,
+  "n": 33,
+  "prompt": "The crowd of undead townspeople bursts through the torn metal shutter and lunges straight at the camera, arms reaching forward, mouths open, stumbling over each other, coats flapping. Rain and glowing amber haze stream in behind them, their long shadows sweep across the wet tiles. The camera backs away in panic, shaking. Dead serious horror film, handheld camera, cold teal fluorescent light against warm amber street light, rain, haze, fine film grain, realistic skin, natural motion."
+ },
+ {
+  "name": "c_perto",
+  "image": "out/img/horda_perto.png",
+  "seed": 7,
+  "n": 25,
+  "prompt": "Extreme close-up. Three undead men lunge straight into the lens, screaming, jaws opening wider and wider, heads jerking and shaking, the man in the middle claws at the camera with his grey hand, shoulders pushing past each other. The camera shakes violently and is knocked backwards. Dead serious horror film, handheld camera, cold teal fluorescent light against warm amber street light, rain, haze, fine film grain, realistic skin, natural motion."
+ },
+ {
+  "name": "c_fila",
+  "image": "out/img/fila.png",
+  "seed": 6,
+  "n": 65,
+  "prompt": "Seen from above, the undead townspeople stand in one perfectly straight and patient queue leading to the counter. They shuffle forward one small step, stop, and wait politely. One of them checks a small paper ticket, another tilts the head to look at the front of the line. The man in the yellow raincoat stands stiff among them without moving. Haze drifts through the teal light. Dead serious horror film, handheld camera, cold teal fluorescent light against warm amber street light, rain, haze, fine film grain, realistic skin, natural motion."
+ },
+ {
+  "name": "c_porta",
+  "image": "out/img/porta.png",
+  "seed": 3,
+  "n": 33,
+  "prompt": "The corrugated metal shutter shudders violently and bulges inward as the crowd outside pounds on it. The slats rattle and shake with every blow. In the gap at the bottom, backlit legs and shoes shuffle restlessly, rain splashes on the wet floor and glowing amber haze rolls into the dark pharmacy. The camera trembles with each hit. Dead serious horror film, handheld camera, cold teal fluorescent light against warm amber street light, rain, haze, fine film grain, realistic skin, natural motion."
+ }
+]

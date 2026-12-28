@@ -1,0 +1,690 @@
+{
+ "faixas": [
+  {
+   "faixa": "Voz da Marlene",
+   "clipes": [
+    {
+     "nome": "Cê… pê… éfe…",
+     "arquivo": "som/voz_m_cpf.wav",
+     "de": 2,
+     "quadros": 129,
+     "volume": 1.0
+    },
+    {
+     "nome": "CPF na nota, senhor?",
+     "arquivo": "som/voz_m_nota.wav",
+     "de": 181,
+     "quadros": 53,
+     "volume": 1.0
+    },
+    {
+     "nome": "Acabou, sim.",
+     "arquivo": "som/voz_m_acabou.wav",
+     "de": 287,
+     "quadros": 44,
+     "volume": 1.0
+    },
+    {
+     "nome": "Mas o sistema voltou.",
+     "arquivo": "som/voz_m_sistema.wav",
+     "de": 331,
+     "quadros": 47,
+     "volume": 1.0
+    },
+    {
+     "nome": "Com cadastro, sai pela metade do preço.",
+     "arquivo": "som/voz_m_cadastro.wav",
+     "de": 440,
+     "quadros": 83,
+     "volume": 1.0
+    },
+    {
+     "nome": "Então, parcela.",
+     "arquivo": "som/voz_m_parcela.wav",
+     "de": 601,
+     "quadros": 51,
+     "volume": 1.0
+    },
+    {
+     "nome": "Sem juros.",
+     "arquivo": "som/voz_m_juros.wav",
+     "de": 652,
+     "quadros": 39,
+     "volume": 1.0
+    },
+    {
+     "nome": "CADASTRO NO CAIXA UM!",
+     "arquivo": "som/voz_m_caixa.wav",
+     "de": 798,
+     "quadros": 55,
+     "volume": 1.0
+    },
+    {
+     "nome": "E-mail?",
+     "arquivo": "som/voz_m_email.wav",
+     "de": 960,
+     "quadros": 28,
+     "volume": 1.0
+    },
+    {
+     "nome": "São os cupons, senhor.",
+     "arquivo": "som/voz_m_cupons.wav",
+     "de": 1105,
+     "quadros": 52,
+     "volume": 1.0
+    },
+    {
+     "nome": "Fila única, por gentileza.",
+     "arquivo": "som/voz_m_fila.wav",
+     "de": 1197,
+     "quadros": 64,
+     "volume": 1.0
+    },
+    {
+     "nome": "Próximo!",
+     "arquivo": "som/voz_m_proximo_p22.wav",
+     "de": 1392,
+     "quadros": 54,
+     "volume": 1.0
+    },
+    {
+     "nome": "Em falta, senhor.",
+     "arquivo": "som/voz_m_falta.wav",
+     "de": 1480,
+     "quadros": 43,
+     "volume": 1.0
+    },
+    {
+     "nome": "Quer a sua via?",
+     "arquivo": "som/voz_m_via.wav",
+     "de": 1524,
+     "quadros": 38,
+     "volume": 1.0
+    },
+    {
+     "nome": "Próximo!",
+     "arquivo": "som/voz_m_proximo_p25.wav",
+     "de": 1616,
+     "quadros": 23,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Voz do Ivo",
+   "clipes": [
+    {
+     "nome": "Que ótimo.",
+     "arquivo": "som/voz_i_otimo.wav",
+     "de": 76,
+     "quadros": 29,
+     "volume": 1.0
+    },
+    {
+     "nome": "Latim.",
+     "arquivo": "som/voz_i_latim.wav",
+     "de": 105,
+     "quadros": 33,
+     "volume": 1.0
+    },
+    {
+     "nome": "Moça… O mundo acabou.",
+     "arquivo": "som/voz_i_mundo.wav",
+     "de": 233,
+     "quadros": 68,
+     "volume": 1.0
+    },
+    {
+     "nome": "Eu tô sangrando.",
+     "arquivo": "som/voz_i_sangrando.wav",
+     "de": 368,
+     "quadros": 31,
+     "volume": 1.0
+    },
+    {
+     "nome": "Eu só quero um curativo.",
+     "arquivo": "som/voz_i_curat.wav",
+     "de": 399,
+     "quadros": 53,
+     "volume": 1.0
+    },
+    {
+     "nome": "Moça… não existe mais dinheiro.",
+     "arquivo": "som/voz_i_dinheiro.wav",
+     "de": 511,
+     "quadros": 81,
+     "volume": 1.0
+    },
+    {
+     "nome": "Fala baixo!",
+     "arquivo": "som/voz_i_fala.wav",
+     "de": 706,
+     "quadros": 34,
+     "volume": 1.0
+    },
+    {
+     "nome": "Eles tão lá fora.",
+     "arquivo": "som/voz_i_ta_la.wav",
+     "de": 740,
+     "quadros": 53,
+     "volume": 1.0
+    },
+    {
+     "nome": "Tá!",
+     "arquivo": "som/voz_i_ta.wav",
+     "de": 897,
+     "quadros": 11,
+     "volume": 1.0
+    },
+    {
+     "nome": "Tá bom.",
+     "arquivo": "som/voz_i_tabom.wav",
+     "de": 908,
+     "quadros": 15,
+     "volume": 1.0
+    },
+    {
+     "nome": "Anota.",
+     "arquivo": "som/voz_i_anota.wav",
+     "de": 923,
+     "quadros": 39,
+     "volume": 1.0
+    },
+    {
+     "nome": "Quantos metros tem isso?!",
+     "arquivo": "som/voz_i_metros.wav",
+     "de": 1061,
+     "quadros": 58,
+     "volume": 1.0
+    },
+    {
+     "nome": "Tô.",
+     "arquivo": "som/voz_i_to.wav",
+     "de": 1370,
+     "quadros": 27,
+     "volume": 1.0
+    },
+    {
+     "nome": "E o meu curativo?",
+     "arquivo": "som/voz_i_curativo.wav",
+     "de": 1416,
+     "quadros": 53,
+     "volume": 1.0
+    },
+    {
+     "nome": "Não precisa.",
+     "arquivo": "som/voz_i_precisa.wav",
+     "de": 1548,
+     "quadros": 27,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Voz do zumbi",
+   "clipes": [
+    {
+     "nome": "Com licença…",
+     "arquivo": "som/voz_z_licenca.wav",
+     "de": 1280,
+     "quadros": 33,
+     "volume": 1.0
+    },
+    {
+     "nome": "Cê tá na fila?",
+     "arquivo": "som/voz_z_fila.wav",
+     "de": 1313,
+     "quadros": 52,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Música",
+   "clipes": [
+    {
+     "nome": "Bossa no alto-falante do forro",
+     "arquivo": "som/mus_bossa_1.wav",
+     "de": 177,
+     "quadros": 530,
+     "volume": 1.0
+    },
+    {
+     "nome": "Tensão começa",
+     "arquivo": "som/mus_tensao_1.wav",
+     "de": 785,
+     "quadros": 78,
+     "volume": 1.0
+    },
+    {
+     "nome": "Tensão sobe até o corte",
+     "arquivo": "som/mus_tensao_2.wav",
+     "de": 896,
+     "quadros": 289,
+     "volume": 1.0
+    },
+    {
+     "nome": "Bossa volta, tímida",
+     "arquivo": "som/mus_bossa_2.wav",
+     "de": 1261,
+     "quadros": 311,
+     "volume": 1.0
+    },
+    {
+     "nome": "Bossa aberta: vira a trilha do filme",
+     "arquivo": "som/mus_bossa_cheia.wav",
+     "de": 1575,
+     "quadros": 64,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Chuva",
+   "clipes": [
+    {
+     "nome": "Chuva lá fora",
+     "arquivo": "som/amb_chuva_1.wav",
+     "de": 0,
+     "quadros": 853,
+     "volume": 1.0
+    },
+    {
+     "nome": "Chuva na rua",
+     "arquivo": "som/amb_chuva_rua.wav",
+     "de": 853,
+     "quadros": 43,
+     "volume": 1.0
+    },
+    {
+     "nome": "Chuva lá fora",
+     "arquivo": "som/amb_chuva_2.wav",
+     "de": 896,
+     "quadros": 289,
+     "volume": 1.0
+    },
+    {
+     "nome": "Chuva pela porta aberta",
+     "arquivo": "som/amb_chuva_3.wav",
+     "de": 1216,
+     "quadros": 356,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Ambiente",
+   "clipes": [
+    {
+     "nome": "Drone grave",
+     "arquivo": "som/amb_drone.wav",
+     "de": 0,
+     "quadros": 153,
+     "volume": 1.0
+    },
+    {
+     "nome": "Lâmpada zumbindo",
+     "arquivo": "som/amb_lampada_1.wav",
+     "de": 171,
+     "quadros": 525,
+     "volume": 1.0
+    },
+    {
+     "nome": "Lâmpada de volta",
+     "arquivo": "som/amb_lampada_2.wav",
+     "de": 783,
+     "quadros": 70,
+     "volume": 1.0
+    },
+    {
+     "nome": "Lâmpada zumbindo",
+     "arquivo": "som/amb_lampada_3.wav",
+     "de": 896,
+     "quadros": 289,
+     "volume": 1.0
+    },
+    {
+     "nome": "Lâmpada no silêncio",
+     "arquivo": "som/amb_lampada_4.wav",
+     "de": 1199,
+     "quadros": 373,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Ambiente B",
+   "clipes": [
+    {
+     "nome": "Gemidos atrás da porta",
+     "arquivo": "som/amb_gemidos.wav",
+     "de": 680,
+     "quadros": 106,
+     "volume": 1.0
+    },
+    {
+     "nome": "A horda chegando",
+     "arquivo": "som/amb_horda_chega.wav",
+     "de": 896,
+     "quadros": 255,
+     "volume": 1.0
+    },
+    {
+     "nome": "Pés arrastando para a fila",
+     "arquivo": "som/amb_pes.wav",
+     "de": 1249,
+     "quadros": 55,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Ambiente C",
+   "clipes": [
+    {
+     "nome": "Alto-falante aberto",
+     "arquivo": "som/amb_microfone.wav",
+     "de": 785,
+     "quadros": 68,
+     "volume": 1.0
+    },
+    {
+     "nome": "Monitor de tubo",
+     "arquivo": "som/amb_monitor.wav",
+     "de": 974,
+     "quadros": 41,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Efeitos A",
+   "clipes": [
+    {
+     "nome": "Eco de “Próximo!” (emenda com o fim)",
+     "arquivo": "som/fx_eco_proximo.wav",
+     "de": 0,
+     "quadros": 16,
+     "volume": 1.0
+    },
+    {
+     "nome": "Trovão muito longe",
+     "arquivo": "som/fx_trovao_longe.wav",
+     "de": 48,
+     "quadros": 142,
+     "volume": 1.0
+    },
+    {
+     "nome": "O computador pensa",
+     "arquivo": "som/fx_computador.wav",
+     "de": 582,
+     "quadros": 20,
+     "volume": 1.0
+    },
+    {
+     "nome": "Pancada 1 na porta",
+     "arquivo": "som/fx_pancada_1.wav",
+     "de": 676,
+     "quadros": 39,
+     "volume": 1.0
+    },
+    {
+     "nome": "Pancada surda, longe",
+     "arquivo": "som/fx_pancada_longe.wav",
+     "de": 745,
+     "quadros": 29,
+     "volume": 1.0
+    },
+    {
+     "nome": "Lâmpada volta",
+     "arquivo": "som/fx_lampada_volta.wav",
+     "de": 782,
+     "quadros": 27,
+     "volume": 1.0
+    },
+    {
+     "nome": "“…CAIXA UM!” ecoa na rua",
+     "arquivo": "som/fx_eco_rua.wav",
+     "de": 853,
+     "quadros": 25,
+     "volume": 1.0
+    },
+    {
+     "nome": "Um pescoço atrasado",
+     "arquivo": "som/fx_pescoco_atrasado.wav",
+     "de": 878,
+     "quadros": 15,
+     "volume": 1.0
+    },
+    {
+     "nome": "Tecla",
+     "arquivo": "som/fx_tecla_1.wav",
+     "de": 952,
+     "quadros": 23,
+     "volume": 1.0
+    },
+    {
+     "nome": "Tecla",
+     "arquivo": "som/fx_tecla_3.wav",
+     "de": 979,
+     "quadros": 22,
+     "volume": 1.0
+    },
+    {
+     "nome": "Impressora matricial",
+     "arquivo": "som/fx_impressora.wav",
+     "de": 1015,
+     "quadros": 170,
+     "volume": 1.0
+    },
+    {
+     "nome": "Campainha do balcão",
+     "arquivo": "som/fx_campainha.wav",
+     "de": 1388,
+     "quadros": 77,
+     "volume": 1.0
+    },
+    {
+     "nome": "Tecla",
+     "arquivo": "som/fx_tecla_6.wav",
+     "de": 1467,
+     "quadros": 23,
+     "volume": 1.0
+    },
+    {
+     "nome": "A impressora imprime assim mesmo",
+     "arquivo": "som/fx_impressora_titulo.wav",
+     "de": 1575,
+     "quadros": 55,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Efeitos B",
+   "clipes": [
+    {
+     "nome": "A luz morre",
+     "arquivo": "som/fx_luz_morre.wav",
+     "de": 0,
+     "quadros": 22,
+     "volume": 1.0
+    },
+    {
+     "nome": "Subida para o susto",
+     "arquivo": "som/fx_subida.wav",
+     "de": 121,
+     "quadros": 32,
+     "volume": 1.0
+    },
+    {
+     "nome": "Lâmpada tentando acender",
+     "arquivo": "som/fx_lampada_acende.wav",
+     "de": 171,
+     "quadros": 32,
+     "volume": 1.0
+    },
+    {
+     "nome": "Bipe do terminal",
+     "arquivo": "som/fx_bipe.wav",
+     "de": 596,
+     "quadros": 10,
+     "volume": 1.0
+    },
+    {
+     "nome": "Pancada 2 na porta",
+     "arquivo": "som/fx_pancada_2.wav",
+     "de": 682,
+     "quadros": 42,
+     "volume": 1.0
+    },
+    {
+     "nome": "Microfone abre: microfonia",
+     "arquivo": "som/fx_microfonia.wav",
+     "de": 785,
+     "quadros": 28,
+     "volume": 1.0
+    },
+    {
+     "nome": "Todos os pescoços estalam juntos",
+     "arquivo": "som/fx_pescocos.wav",
+     "de": 859,
+     "quadros": 16,
+     "volume": 1.0
+    },
+    {
+     "nome": "Tecla",
+     "arquivo": "som/fx_tecla_2.wav",
+     "de": 967,
+     "quadros": 23,
+     "volume": 1.0
+    },
+    {
+     "nome": "Tecla",
+     "arquivo": "som/fx_tecla_4.wav",
+     "de": 996,
+     "quadros": 22,
+     "volume": 1.0
+    },
+    {
+     "nome": "A porta arromba",
+     "arquivo": "som/fx_arromba.wav",
+     "de": 1149,
+     "quadros": 36,
+     "volume": 1.0
+    },
+    {
+     "nome": "Tecla",
+     "arquivo": "som/fx_tecla_5.wav",
+     "de": 1460,
+     "quadros": 23,
+     "volume": 1.0
+    },
+    {
+     "nome": "Rasga a via do cliente",
+     "arquivo": "som/fx_rasga.wav",
+     "de": 1606,
+     "quadros": 19,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Efeitos C",
+   "clipes": [
+    {
+     "nome": "Clique da lanterna",
+     "arquivo": "som/fx_lanterna.wav",
+     "de": 12,
+     "quadros": 23,
+     "volume": 1.0
+    },
+    {
+     "nome": "Pano e lanterna",
+     "arquivo": "som/fx_pano.wav",
+     "de": 124,
+     "quadros": 29,
+     "volume": 1.0
+    },
+    {
+     "nome": "Pancada 3 na porta",
+     "arquivo": "som/fx_pancada_3.wav",
+     "de": 691,
+     "quadros": 48,
+     "volume": 1.0
+    },
+    {
+     "nome": "Raio e trovão",
+     "arquivo": "som/fx_trovao.wav",
+     "de": 861,
+     "quadros": 17,
+     "volume": 1.0
+    },
+    {
+     "nome": "Chapa rasgando e batendo",
+     "arquivo": "som/fx_chapa.wav",
+     "de": 1151,
+     "quadros": 34,
+     "volume": 1.0
+    },
+    {
+     "nome": "Campainha",
+     "arquivo": "som/fx_campainha_titulo.wav",
+     "de": 1611,
+     "quadros": 28,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Efeitos D",
+   "clipes": [
+    {
+     "nome": "Susto",
+     "arquivo": "som/fx_susto.wav",
+     "de": 151,
+     "quadros": 58,
+     "volume": 1.0
+    },
+    {
+     "nome": "A lâmpada apaga",
+     "arquivo": "som/fx_lampada_apaga.wav",
+     "de": 693,
+     "quadros": 19,
+     "volume": 1.0
+    },
+    {
+     "nome": "Rugido da horda",
+     "arquivo": "som/fx_rugido.wav",
+     "de": 1152,
+     "quadros": 33,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Efeitos E",
+   "clipes": [
+    {
+     "nome": "O bote na câmera",
+     "arquivo": "som/fx_bote.wav",
+     "de": 1160,
+     "quadros": 16,
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "faixa": "Efeitos F",
+   "clipes": [
+    {
+     "nome": "O grito na lente",
+     "arquivo": "som/fx_grito.wav",
+     "de": 1173,
+     "quadros": 12,
+     "volume": 1.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "name": "mar_r41",
+  "seed": 41,
+  "text": "CPF na nota, senhor?\n\nAcabou, sim. Mas o sistema voltou.",
+  "instruct": "Mulher brasileira madura de 62 anos, voz feminina média, aveludada, com leve rouquidão da idade. Atendente de farmácia experiente, educada e calma, sorriso discreto na voz, ritmo pausado, sotaque paulista. Atuação realista de cinema, sem caricatura.",
+  "max": 110
+ },
+ {
+  "name": "mar_r42",
+  "seed": 42,
+  "text": "CPF na nota, senhor?\n\nAcabou, sim. Mas o sistema voltou.",
+  "instruct": "Mulher brasileira madura de 62 anos, voz feminina média, aveludada, com leve rouquidão da idade. Atendente de farmácia experiente, educada e calma, sorriso discreto na voz, ritmo pausado, sotaque paulista. Atuação realista de cinema, sem caricatura.",
+  "max": 110
+ },
+ {
+  "name": "mar_r43",
+  "seed": 43,
+  "text": "CPF na nota, senhor?\n\nAcabou, sim. Mas o sistema voltou.",
+  "instruct": "Mulher brasileira madura de 62 anos, voz feminina média, aveludada, com leve rouquidão da idade. Atendente de farmácia experiente, educada e calma, sorriso discreto na voz, ritmo pausado, sotaque paulista. Atuação realista de cinema, sem caricatura.",
+  "max": 110
+ },
+ {
+  "name": "v_zumbi",
+  "seed": 47,
+  "text": "Com licença... Cê tá na fila?",
+  "instruct": "Senhor brasileiro de 75 anos, voz grave, seca, arranhada e arrastada, quase sem ar, mas educado e gentil. Fala baixo e devagar. Atuação realista de cinema.",
+  "max": 80
+ },
+ {
+  "name": "v_cpf",
+  "seed": 46,
+  "text": "Cê... pê... éfe...",
+  "instruct": "Mulher brasileira idosa sussurrando muito devagar no escuro, voz soprada, sem timbre, assombrada, só ar. Terror.",
+  "max": 80
+ },
+ {
+  "name": "v_ivo_baixo",
+  "seed": 48,
+  "text": "Fala baixo! Eles tão lá fora.\n\nTá! Tá bom. Anota.",
+  "instruct": "Homem brasileiro de 47 anos, voz muito grave, rouca e cansada, sotaque paulistano neutro. Sussurrando com urgência, entre os dentes, com medo de ser ouvido. Atuação realista de cinema.",
+  "max": 110
+ },
+ {
+  "name": "v_ivo_grito",
+  "seed": 49,
+  "text": "Quantos metros tem isso?!",
+  "instruct": "Homem brasileiro de 47 anos, voz muito grave, rouca e cansada, sotaque paulistano neutro. Indignado, berrando por cima de um barulho muito alto. Atuação realista de cinema.",
+  "max": 70
+ },
+ {
+  "name": "v_mar_radio",
+  "seed": 45,
+  "text": "Cadastro no caixa um!\n\nPróximo!",
+  "instruct": "Mulher brasileira madura de 62 anos, voz feminina média, aveludada, com leve rouquidão da idade. Atendente de farmácia experiente, educada e calma, sorriso discreto na voz, ritmo pausado, sotaque paulista. Atuação realista de cinema, sem caricatura. Anunciando alto e cantado no microfone da loja, alegre e profissional.",
+  "max": 90
+ }
+]

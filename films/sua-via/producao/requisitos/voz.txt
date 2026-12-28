@@ -1,0 +1,15 @@
+# Ambiente "voz": gravação das falas (Qwen3-TTS) e transcrição de conferência (Whisper).
+# Fica separado porque o qwen-tts pede outra versão do transformers.
+# Python 3.11, só CPU, com as versões usadas no filme. Como instalar: README.md, em "Refazer a produção".
+accelerate==1.12.0
+ctranslate2==4.9.5
+faster-whisper==1.2.1
+librosa==0.11.0
+numpy==2.4.6
+onnxruntime==1.32.0
+qwen-tts==0.1.1
+scipy==1.17.1
+soundfile==0.14.0
+torch==2.16.0
+torchaudio==2.11.1
+transformers==4.57.3

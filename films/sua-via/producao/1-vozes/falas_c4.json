@@ -1,0 +1,120 @@
+{
+ "vozes": {
+  "mar": {
+   "wav": "out/voz/mar_a1.wav",
+   "texto": "CPF na nota, senhor? Acabou, sim. Mas o sistema voltou.",
+   "fim": 5.6
+  },
+  "ivo": {
+   "wav": "out/voz/ivo_r61.wav",
+   "texto": "Que ótimo. Latim.\n\nMoça, não existe mais dinheiro. Eu só quero um curativo."
+  }
+ },
+ "falas": [
+  {
+   "name": "n1_cadastro",
+   "voz": "mar",
+   "text": "Com cadastro, sai pela metadji do preço.",
+   "instruct": "Mulher brasileira de 60 anos, atendente de farmácia. Português do Brasil, sotaque de São Paulo, vogais abertas e bem pronunciadas. Voz doce, educada e muito calma, com sorriso na voz, dicção clara, tom de atendimento ao cliente. Vende a vantagem com orgulho. Atuação natural de cinema.",
+   "seeds": [
+    1,
+    2
+   ],
+   "max": 60
+  },
+  {
+   "name": "n2_parcela",
+   "voz": "mar",
+   "text": "Então, parcela.\n\nSem juros.",
+   "instruct": "Mulher brasileira de 60 anos, atendente de farmácia. Português do Brasil, sotaque de São Paulo, vogais abertas e bem pronunciadas. Voz doce, educada e muito calma, com sorriso na voz, dicção clara, tom de atendimento ao cliente. Pensa um instante e oferece a solução; depois, orgulhosa, anuncia a vantagem sorrindo. Atuação natural de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 70
+  },
+  {
+   "name": "n3_email",
+   "voz": "mar",
+   "text": "E-mail?\n\nSão os cupons, senhor.",
+   "instruct": "Mulher brasileira de 60 anos, atendente de farmácia. Português do Brasil, sotaque de São Paulo, vogais abertas e bem pronunciadas. Voz doce, educada e muito calma, com sorriso na voz, dicção clara, tom de atendimento ao cliente.  Atuação natural de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 80
+  },
+  {
+   "name": "n4_fila",
+   "voz": "mar",
+   "text": "Fila única, por gentchileza.",
+   "instruct": "Mulher brasileira de 60 anos, atendente de farmácia. Português do Brasil, sotaque de São Paulo, vogais abertas e bem pronunciadas. Voz doce, educada e muito calma, com sorriso na voz, dicção clara, tom de atendimento ao cliente. Pede ordem com doçura firme, sem levantar a voz. Atuação natural de cinema.",
+   "seeds": [
+    1,
+    2
+   ],
+   "max": 60
+  },
+  {
+   "name": "n5_falta",
+   "voz": "mar",
+   "text": "Em falta, senhor.\n\nQuer a sua via?",
+   "instruct": "Mulher brasileira de 60 anos, atendente de farmácia. Português do Brasil, sotaque de São Paulo, vogais abertas e bem pronunciadas. Voz doce, educada e muito calma, com sorriso na voz, dicção clara, tom de atendimento ao cliente. Dá a má notícia com pena ensaiada e depois oferece ajuda sorrindo, com a pergunta subindo no final. Atuação natural de cinema.",
+   "seeds": [
+    1,
+    2
+   ],
+   "max": 85
+  },
+  {
+   "name": "n6_caixa",
+   "voz": "mar",
+   "text": "CADASTRO NO CAIXA UM!",
+   "instruct": "Mulher brasileira de 60 anos, atendente de farmácia. Português do Brasil, sotaque de São Paulo, vogais abertas e bem pronunciadas. Voz doce, educada e muito calma, com sorriso na voz, dicção clara, tom de atendimento ao cliente. Anuncia bem alto e cantado no microfone da loja, alegre e profissional. Atuação natural de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 50
+  },
+  {
+   "name": "n8_proximo",
+   "voz": "mar",
+   "text": "Próximo!",
+   "instruct": "Mulher brasileira de 60 anos, atendente de farmácia. Português do Brasil, sotaque de São Paulo, vogais abertas e bem pronunciadas. Voz doce, educada e muito calma, com sorriso na voz, dicção clara, tom de atendimento ao cliente. Chama alto o próximo da fila, cantado e gentil. Atuação natural de cinema.",
+   "seeds": [
+    1
+   ],
+   "max": 45
+  },
+  {
+   "name": "o1_to",
+   "voz": "ivo",
+   "text": "Você tá na fila?\n\nTô.",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Pergunta seco. Depois responde derrotado, uma sílaba só. Atuação natural de cinema.",
+   "seeds": [
+    1,
+    2
+   ],
+   "max": 75
+  },
+  {
+   "name": "o2_metros",
+   "voz": "ivo",
+   "text": "QUANTOS METROS TEM ISSO?!",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Furioso, gritando a plenos pulmões por cima de uma máquina barulhenta. Atuação natural de cinema.",
+   "seeds": [
+    3,
+    4
+   ],
+   "max": 55
+  },
+  {
+   "name": "o3_curativo",
+   "voz": "ivo",
+   "text": "E... o meu curatchivo?",
+   "instruct": "Homem paulistano de 47 anos, voz masculina grave de barítono, rouca e cansada. Português do Brasil, sotaque de São Paulo. Derrotado, baixinho, já sabendo a resposta. Atuação natural de cinema.",
+   "seeds": [
+    3
+   ],
+   "max": 50
+  }
+ ]
+}

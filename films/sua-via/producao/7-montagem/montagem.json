@@ -1,0 +1,611 @@
+[
+ {
+  "nome": "p00_olhos",
+  "de": 0,
+  "quadros": 11,
+  "ini": 0,
+  "dur": 0.44,
+  "falas": [
+   [
+    "m_cpf",
+    0.08,
+    2.73
+   ]
+  ],
+  "sons": [
+   [
+    "morre_luz",
+    0.27
+   ]
+  ]
+ },
+ {
+  "nome": "p01_escuro",
+  "de": 11,
+  "quadros": 113,
+  "ini": 0.44,
+  "dur": 4.52,
+  "falas": [
+   [
+    "i_otimo",
+    3.06,
+    0.94
+   ],
+   [
+    "i_latim",
+    4.2,
+    0.7
+   ]
+  ],
+  "sons": [
+   [
+    "lanterna",
+    0.55
+   ]
+  ]
+ },
+ {
+  "nome": "p02_lanterna",
+  "de": 124,
+  "quadros": 25,
+  "ini": 4.96,
+  "dur": 1.0,
+  "falas": [],
+  "sons": []
+ },
+ {
+  "nome": "p03_nota",
+  "de": 149,
+  "quadros": 76,
+  "ini": 5.96,
+  "dur": 3.04,
+  "falas": [
+   [
+    "m_nota",
+    7.24,
+    1.52
+   ]
+  ],
+  "sons": [
+   [
+    "susto",
+    6.14
+   ],
+   [
+    "lampada",
+    6.92
+   ],
+   [
+    "lampada_fixa",
+    7.27
+   ],
+   [
+    "radio_liga",
+    7.1
+   ]
+  ]
+ },
+ {
+  "nome": "p04_mundo",
+  "de": 225,
+  "quadros": 61,
+  "ini": 9.0,
+  "dur": 2.44,
+  "falas": [
+   [
+    "i_mundo",
+    9.32,
+    2.09
+   ]
+  ],
+  "sons": []
+ },
+ {
+  "nome": "p05_sistema",
+  "de": 286,
+  "quadros": 81,
+  "ini": 11.44,
+  "dur": 3.24,
+  "falas": [
+   [
+    "m_acabou",
+    11.48,
+    1.3
+   ],
+   [
+    "m_sistema",
+    13.24,
+    1.28
+   ]
+  ],
+  "sons": []
+ },
+ {
+  "nome": "p06_braco",
+  "de": 367,
+  "quadros": 72,
+  "ini": 14.68,
+  "dur": 2.88,
+  "falas": [
+   [
+    "i_sangrando",
+    14.72,
+    1.06
+   ],
+   [
+    "i_curat",
+    15.98,
+    1.48
+   ]
+  ],
+  "sons": []
+ },
+ {
+  "nome": "p07_cadastro",
+  "de": 439,
+  "quadros": 71,
+  "ini": 17.56,
+  "dur": 2.84,
+  "falas": [
+   [
+    "m_cadastro",
+    17.6,
+    2.71
+   ]
+  ],
+  "sons": []
+ },
+ {
+  "nome": "p08_dinheiro",
+  "de": 510,
+  "quadros": 69,
+  "ini": 20.4,
+  "dur": 2.76,
+  "falas": [
+   [
+    "i_dinheiro",
+    20.44,
+    2.628
+   ]
+  ],
+  "sons": []
+ },
+ {
+  "nome": "p09_parcela",
+  "de": 579,
+  "quadros": 101,
+  "ini": 23.16,
+  "dur": 4.04,
+  "falas": [
+   [
+    "m_parcela",
+    24.04,
+    1.58
+   ],
+   [
+    "m_juros",
+    26.08,
+    0.93
+   ]
+  ],
+  "sons": [
+   [
+    "processa",
+    23.3
+   ],
+   [
+    "processa_fim",
+    23.94
+   ],
+   [
+    "pancada",
+    27.09,
+    0.8
+   ]
+  ]
+ },
+ {
+  "nome": "p10_porta",
+  "de": 680,
+  "quadros": 25,
+  "ini": 27.2,
+  "dur": 1.0,
+  "falas": [],
+  "sons": [
+   [
+    "pancada",
+    27.36,
+    1.0
+   ],
+   [
+    "pancada",
+    27.78,
+    1.4
+   ],
+   [
+    "morre_luz",
+    27.8
+   ]
+  ]
+ },
+ {
+  "nome": "p11_sussurro",
+  "de": 705,
+  "quadros": 78,
+  "ini": 28.2,
+  "dur": 3.12,
+  "falas": [
+   [
+    "i_fala",
+    28.24,
+    1.22
+   ],
+   [
+    "i_ta_la",
+    29.6,
+    1.69
+   ]
+  ],
+  "sons": [
+   [
+    "pancada_longe",
+    29.9,
+    0.5
+   ]
+  ]
+ },
+ {
+  "nome": "p12_microfone",
+  "de": 783,
+  "quadros": 70,
+  "ini": 31.32,
+  "dur": 2.8,
+  "falas": [
+   [
+    "m_caixa",
+    31.92,
+    2.17
+   ]
+  ],
+  "sons": [
+   [
+    "lampada_volta",
+    31.36
+   ],
+   [
+    "microfonia",
+    31.4
+   ]
+  ]
+ },
+ {
+  "nome": "p13_rua",
+  "de": 853,
+  "quadros": 43,
+  "ini": 34.12,
+  "dur": 1.72,
+  "falas": [],
+  "sons": [
+   [
+    "pescocos",
+    34.42
+   ],
+   [
+    "trovao",
+    34.48
+   ],
+   [
+    "pescoco_atrasado",
+    35.17
+   ]
+  ]
+ },
+ {
+  "nome": "p14_anota",
+  "de": 896,
+  "quadros": 52,
+  "ini": 35.84,
+  "dur": 2.08,
+  "falas": [
+   [
+    "i_ta",
+    35.88,
+    0.38
+   ],
+   [
+    "i_tabom",
+    36.32,
+    0.52
+   ],
+   [
+    "i_anota",
+    36.92,
+    0.94
+   ]
+  ],
+  "sons": []
+ },
+ {
+  "nome": "p15_teclado",
+  "de": 948,
+  "quadros": 26,
+  "ini": 37.92,
+  "dur": 1.04,
+  "falas": [
+   [
+    "m_email",
+    38.4,
+    0.51
+   ]
+  ],
+  "sons": [
+   [
+    "tecla",
+    38.12
+   ],
+   [
+    "tecla",
+    38.74
+   ]
+  ]
+ },
+ {
+  "nome": "p16_tela",
+  "de": 974,
+  "quadros": 41,
+  "ini": 38.96,
+  "dur": 1.64,
+  "falas": [],
+  "sons": [
+   [
+    "tecla",
+    39.2
+   ],
+   [
+    "tecla",
+    39.88
+   ],
+   [
+    "crt",
+    38.96
+   ]
+  ]
+ },
+ {
+  "nome": "p17_impressora",
+  "de": 1015,
+  "quadros": 40,
+  "ini": 40.6,
+  "dur": 1.6,
+  "falas": [],
+  "sons": [
+   [
+    "impressora",
+    40.6
+   ]
+  ]
+ },
+ {
+  "nome": "p18_papel",
+  "de": 1055,
+  "quadros": 96,
+  "ini": 42.2,
+  "dur": 3.84,
+  "falas": [
+   [
+    "i_metros",
+    42.46,
+    1.67
+   ],
+   [
+    "m_cupons",
+    44.23,
+    1.42
+   ]
+  ],
+  "sons": []
+ },
+ {
+  "nome": "p19_horda",
+  "de": 1151,
+  "quadros": 14,
+  "ini": 46.04,
+  "dur": 0.56,
+  "falas": [],
+  "sons": [
+   [
+    "arrombamento",
+    46.04
+   ],
+   [
+    "rugido",
+    46.08
+   ]
+  ]
+ },
+ {
+  "nome": "p19b_bote",
+  "de": 1165,
+  "quadros": 9,
+  "ini": 46.6,
+  "dur": 0.36,
+  "falas": [],
+  "sons": [
+   [
+    "bote",
+    46.6
+   ]
+  ]
+ },
+ {
+  "nome": "p19c_grito",
+  "de": 1174,
+  "quadros": 11,
+  "ini": 46.96,
+  "dur": 0.44,
+  "falas": [],
+  "sons": [
+   [
+    "grito",
+    46.96
+   ]
+  ]
+ },
+ {
+  "nome": "p20_ordem",
+  "de": 1185,
+  "quadros": 64,
+  "ini": 47.4,
+  "dur": 2.56,
+  "falas": [
+   [
+    "m_fila",
+    47.88,
+    1.94
+   ]
+  ],
+  "sons": [
+   [
+    "silencio",
+    47.4,
+    0.48
+   ]
+  ]
+ },
+ {
+  "nome": "p21_fila",
+  "de": 1249,
+  "quadros": 58,
+  "ini": 49.96,
+  "dur": 2.32,
+  "falas": [
+   [
+    "z_licenca",
+    51.22,
+    1.3
+   ]
+  ],
+  "sons": [
+   [
+    "pes",
+    49.96
+   ],
+   [
+    "radio_volta",
+    50.46
+   ]
+  ]
+ },
+ {
+  "nome": "p22_dois",
+  "de": 1307,
+  "quadros": 98,
+  "ini": 52.28,
+  "dur": 3.92,
+  "falas": [
+   [
+    "z_fila",
+    52.52,
+    1.46
+   ],
+   [
+    "i_to",
+    54.82,
+    0.46
+   ],
+   [
+    "m_proximo",
+    55.7,
+    1.02
+   ]
+  ],
+  "sons": [
+   [
+    "campainha",
+    55.58
+   ]
+  ]
+ },
+ {
+  "nome": "p23_curativo",
+  "de": 1405,
+  "quadros": 51,
+  "ini": 56.2,
+  "dur": 2.04,
+  "falas": [
+   [
+    "i_curativo",
+    56.64,
+    1.508
+   ]
+  ],
+  "sons": []
+ },
+ {
+  "nome": "p24_falta",
+  "de": 1456,
+  "quadros": 92,
+  "ini": 58.24,
+  "dur": 3.68,
+  "falas": [
+   [
+    "m_falta",
+    59.2,
+    1.12
+   ],
+   [
+    "m_via",
+    60.98,
+    0.89
+   ]
+  ],
+  "sons": [
+   [
+    "tecla",
+    58.44
+   ],
+   [
+    "tecla",
+    58.74
+   ]
+  ]
+ },
+ {
+  "nome": "p25_titulo",
+  "de": 1548,
+  "quadros": 91,
+  "ini": 61.92,
+  "dur": 3.64,
+  "falas": [
+   [
+    "i_precisa",
+    61.94,
+    0.93
+   ],
+   [
+    "m_proximo",
+    64.64,
+    1.02
+   ]
+  ],
+  "sons": [
+   [
+    "impressora_titulo",
+    63.0,
+    2.2
+   ],
+   [
+    "rasga",
+    64.26
+   ],
+   [
+    "campainha",
+    64.5
+   ],
+   [
+    "corte_final",
+    65.56
+   ]
+  ]
+ }
+]

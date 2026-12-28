@@ -1,0 +1,23 @@
+[
+ {
+  "name": "ivo_m1",
+  "w": 640,
+  "h": 960,
+  "seed": 7,
+  "prompt": "Live-action film still, medium portrait of one man from the waist up, facing the camera. Ivo, a 47-year-old Brazilian man: warm brown skin, lean face, short black hair greying at the temples, a thick dark moustache with some grey, two days of stubble, a slightly crooked broken nose, heavy eyelids, tired dark brown eyes, deep crow's feet, completely deadpan expression with one eyebrow slightly raised. He wears a worn mustard-yellow waxed-canvas raincoat, rain-stained, open over a charcoal-grey knit crew-neck sweater. Plain light-grey studio background, soft even light, sharp focus, 85mm lens, real skin texture with pores, photographic realism."
+ },
+ {
+  "name": "marlene_m1",
+  "w": 640,
+  "h": 960,
+  "seed": 7,
+  "prompt": "Live-action film still, medium portrait of one woman from the waist up, facing the camera. Marlene, an undead pharmacy attendant about 60 years old: ash-grey skin with fine dry cracks like old porcelain, dark hollows around the eyes, pale milky irises, faint blue veins at the temples, silver hair in a perfect tight bun, reading glasses hanging from a thin beaded chain around her neck, neat coral lipstick, a small fixed polite customer-service smile. She wears a spotless, freshly ironed teal pharmacy tunic with white piping and a small blank white name badge. Impeccable upright posture, hands folded at the waist, long grey fingers. Plain light-grey studio background, soft even light, sharp focus, 85mm lens, film-quality prosthetic make-up, photographic realism. No blood."
+ },
+ {
+  "name": "farmacia_p1",
+  "w": 608,
+  "h": 1088,
+  "seed": 5,
+  "prompt": "Live-action film still, vertical frame. Interior of a small abandoned neighbourhood pharmacy at night, nobody in it, seen from the customer's side at eye level. In the centre a long white laminate service counter; on it an old beige dot-matrix printer with continuous paper and a small dusty CRT monitor glowing faint green. Behind the counter tall white shelves with dusty plain boxes and bottles, some fallen over. One working fluorescent tube above the counter gives cold teal light. On the left a half-raised corrugated metal roll-up shutter with warm amber street light and rain coming in under it. Wet grey tiled floor with scattered plain cartons, thin haze in the air. Deep readable shadows, cold teal against one warm amber source, anamorphic film look, photographic realism, real dust. All boxes and walls are plain, without any lettering."
+ }
+]

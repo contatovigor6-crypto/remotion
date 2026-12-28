@@ -1,0 +1,157 @@
+{
+ "m_cpf": [
+  "out/voz/ed_m_cpf.wav",
+  0,
+  2.73
+ ],
+ "i_otimo": [
+  "out/voz/ed_i_otimo.wav",
+  0,
+  0.94
+ ],
+ "i_latim": [
+  "out/voz/ed_i_latim.wav",
+  0,
+  0.7
+ ],
+ "m_nota": [
+  "out/voz/ed_m_nota.wav",
+  0,
+  1.52
+ ],
+ "i_mundo": [
+  "out/voz/ed_i_mundo.wav",
+  0,
+  2.09
+ ],
+ "m_acabou": [
+  "out/voz/ed_m_acabou.wav",
+  0,
+  1.3
+ ],
+ "m_sistema": [
+  "out/voz/ed_m_sistema.wav",
+  0,
+  1.28
+ ],
+ "i_sangrando": [
+  "out/voz/ed_i_sangrando.wav",
+  0,
+  1.06
+ ],
+ "i_curat": [
+  "out/voz/ed_i_curat.wav",
+  0,
+  1.48
+ ],
+ "m_cadastro": [
+  "out/voz/ed_m_cadastro.wav",
+  0,
+  2.71
+ ],
+ "i_dinheiro": [
+  "out/voz/ed_i_dinheiro.wav",
+  0,
+  2.628
+ ],
+ "m_parcela": [
+  "out/voz/ed_m_parcela.wav",
+  0,
+  1.58
+ ],
+ "m_juros": [
+  "out/voz/ed_m_juros.wav",
+  0,
+  0.93
+ ],
+ "i_fala": [
+  "out/voz/ed_i_fala.wav",
+  0,
+  1.22
+ ],
+ "i_ta_la": [
+  "out/voz/ed_i_ta_la.wav",
+  0,
+  1.69
+ ],
+ "m_caixa": [
+  "out/voz/ed_m_caixa.wav",
+  0,
+  2.17
+ ],
+ "i_ta": [
+  "out/voz/ed_i_ta.wav",
+  0,
+  0.38
+ ],
+ "i_tabom": [
+  "out/voz/ed_i_tabom.wav",
+  0,
+  0.52
+ ],
+ "i_anota": [
+  "out/voz/ed_i_anota.wav",
+  0,
+  0.94
+ ],
+ "m_email": [
+  "out/voz/ed_m_email.wav",
+  0,
+  0.51
+ ],
+ "m_cupons": [
+  "out/voz/ed_m_cupons.wav",
+  0,
+  1.42
+ ],
+ "i_metros": [
+  "out/voz/ed_i_metros.wav",
+  0,
+  1.67
+ ],
+ "m_fila": [
+  "out/voz/ed_m_fila.wav",
+  0,
+  1.94
+ ],
+ "z_licenca": [
+  "out/voz/ed_z_licenca.wav",
+  0,
+  1.3
+ ],
+ "z_fila": [
+  "out/voz/ed_z_fila.wav",
+  0,
+  1.46
+ ],
+ "i_to": [
+  "out/voz/ed_i_to.wav",
+  0,
+  0.46
+ ],
+ "i_curativo": [
+  "out/voz/ed_i_curativo.wav",
+  0,
+  1.508
+ ],
+ "m_falta": [
+  "out/voz/ed_m_falta.wav",
+  0,
+  1.12
+ ],
+ "m_via": [
+  "out/voz/ed_m_via.wav",
+  0,
+  0.89
+ ],
+ "i_precisa": [
+  "out/voz/ed_i_precisa.wav",
+  0,
+  0.93
+ ],
+ "m_proximo": [
+  "out/voz/ed_m_proximo.wav",
+  0,
+  1.02
+ ]
+}
